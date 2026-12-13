@@ -8,7 +8,7 @@
 <title>Inch Soot to MM Converter, Plus Minus & Sq Ft Calculator</title>
 <meta name="description" content="Free inch soot to mm converter. Also mm to inch soot, plus minus calculator and sq ft area calculator. Made for aluminium, uPVC, glass and wood work.">
 <meta name="keywords" content="inch soot to mm, soot to mm converter, 1 soot kitne mm, mm to inch soot, inch soot calculator, inch soot plus minus, inch to sqft calculator, mm to sqft calculator, area calculator inch soot, sooter to mm, सूत से mm, aluminium window measurement, upvc measurement, glass sq ft calculator">
-<meta name="author" content="Abbas Khan">
+<meta name="author" content="Mo Abbas Khan">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://aeditworks.github.io/Inch-soot-mm-converter-/">
 
@@ -64,7 +64,7 @@
       },
       "author": {
         "@type": "Person",
-        "name": "Abbas Khan",
+        "name": "Mo Abbas Khan",
         "url": "https://www.linkedin.com/in/mo-abbas-khan"
       },
       "offers": {
@@ -114,6 +114,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Kyunki 8 soot milke ek poora inch ban jaata hai. 27\"8 ki jagah 28\" likhte hain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1/2 inch ya 24 1/2 kitne soot hote hain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1/2 inch = 4 soot, 1/4 inch = 2 soot, 3/4 inch = 6 soot. Isliye 24 1/2 inch ko 24\"4 likho."
           }
         },
         {
@@ -288,9 +296,12 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .subnum{flex-basis:100%;margin-top:10px;padding-top:8px;border-top:2px solid rgba(25,23,18,.28);font-family:var(--f-num);font-weight:700;font-size:24px;line-height:1.05}
 .ph{font-size:16px;font-weight:500;font-style:italic}
 .errtxt{font-size:15.5px;font-weight:600;line-height:1.35}
-.copy{display:none;align-items:center;gap:7px;height:44px;padding:0 14px;border-radius:var(--r-ctl);background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;flex-shrink:0}
-.blade.ok .copy{display:inline-flex}
+.blade-btns{display:none;align-items:center;gap:6px;flex-shrink:0}
+.blade.ok .blade-btns{display:flex}
+.copy{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 13px;border-radius:var(--r-ctl);background:var(--ink);color:var(--paper);font-weight:600;font-size:15px}
+.shr{width:42px;height:42px;border-radius:var(--r-ctl);display:grid;place-items:center;border:1.5px solid var(--ink);color:var(--ink)}
 .copy:active{background:#000;transform:translateY(1px)}
+.shr:active{background:rgba(25,23,18,.12)}
 .ticks{position:absolute;left:0;right:0;bottom:0;height:16px;pointer-events:none;opacity:.8;
   background:
     linear-gradient(90deg,var(--ink) 0 2px,transparent 0) 0 100%/96px 16px repeat-x,
@@ -435,7 +446,7 @@ footer strong{color:var(--ink);font-weight:600}
 <main>
 <div class="intro">
   <h1>Inch Soot to MM Converter</h1>
-  <p>Inch-soot se MM, MM se Inch-soot, Inch-soot aur MM se hi direct plus minus aur sq ft area bhi calculate kro. <strong> 36 inch 5 soot (36"5/8) ko 36.625 ki jagah seedha 36"5 likho  </strong>.</p>
+  <p>Inch-soot se MM, MM se inch-soot, plus minus aur sq ft area. 36 inch 5 soot ko 36.625 ki jagah seedha <strong>36"5</strong> likho.</p>
 </div>
 
 <noscript><p class="nojs">Yeh tool chalane ke liye browser mein JavaScript on karo.</p></noscript>
@@ -466,9 +477,9 @@ footer strong{color:var(--ink);font-weight:600}
       <input id="in-is" type="text" inputmode="decimal" placeholder='jaise 36"5' autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
       <button class="q" type="button" data-q="in-is" aria-label="Inch ka nishan daalo" onpointerdown="event.preventDefault()">"</button>
     </div>
-    <p class="hint">36"5 = 36 inch 5 soot. Soot sirf 0 se 7.</p>
+    <p class="hint">36"5 = 36 inch 5 soot. 1 soot = 1/8 inch, sirf 0 se 7. Aadha inch = 4 soot.</p>
     <div class="nudge" id="nudge-is" hidden></div>
-    <div class="blade" id="bl-is"><div class="blade-main" role="status" aria-live="polite"></div><button class="copy" type="button" data-copy="is"></button><div class="ticks"></div></div>
+    <div class="blade" id="bl-is"><div class="blade-main" role="status" aria-live="polite"></div><div class="blade-btns"><button class="copy" type="button" data-copy="is"></button><button class="shr" type="button" data-share="is" aria-label="Share result with link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div class="ticks"></div></div>
     <p class="how" id="how-is"></p>
   </div>
 
@@ -480,7 +491,7 @@ footer strong{color:var(--ink);font-weight:600}
       <input id="in-mm" type="text" inputmode="decimal" placeholder="jaise 1200" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
       <span class="u" aria-hidden="true">mm</span>
     </div>
-    <div class="blade" id="bl-mm"><div class="blade-main" role="status" aria-live="polite"></div><button class="copy" type="button" data-copy="mm"></button><div class="ticks"></div></div>
+    <div class="blade" id="bl-mm"><div class="blade-main" role="status" aria-live="polite"></div><div class="blade-btns"><button class="copy" type="button" data-copy="mm"></button><button class="shr" type="button" data-share="mm" aria-label="Share result with link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div class="ticks"></div></div>
     <p class="how" id="how-mm"></p>
   </div>
 
@@ -507,7 +518,7 @@ footer strong{color:var(--ink);font-weight:600}
       <input id="c-1" type="text" inputmode="decimal" placeholder='jaise 8"6' autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
       <button class="q" type="button" data-q="c-1" aria-label="Inch ka nishan daalo" onpointerdown="event.preventDefault()">"</button><span class="u" aria-hidden="true">mm</span>
     </div>
-    <div class="blade" id="bl-calc"><div class="blade-main" role="status" aria-live="polite"></div><button class="copy" type="button" data-copy="calc"></button><div class="ticks"></div></div>
+    <div class="blade" id="bl-calc"><div class="blade-main" role="status" aria-live="polite"></div><div class="blade-btns"><button class="copy" type="button" data-copy="calc"></button><button class="shr" type="button" data-share="calc" aria-label="Share result with link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div class="ticks"></div></div>
     <p class="how" id="how-calc"></p>
     <p class="hint">Plus ya Minus pe tap karke chuno.</p>
   </div>
@@ -536,12 +547,12 @@ footer strong{color:var(--ink);font-weight:600}
         </div>
       </div>
     </div>
-    <div class="blade" id="bl-area"><div class="blade-main" role="status" aria-live="polite"></div><button class="copy" type="button" data-copy="area"></button><div class="ticks"></div></div>
+    <div class="blade" id="bl-area"><div class="blade-main" role="status" aria-live="polite"></div><div class="blade-btns"><button class="copy" type="button" data-copy="area"></button><button class="shr" type="button" data-share="area" aria-label="Share result with link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div class="ticks"></div></div>
     <p class="how" id="how-area"></p>
   </div>
 
   <div class="hist" id="histBox">
-    <div class="hist-h"><h2>History</h2><div class="hist-btns"><button class="clear" id="copyAll" type="button">Copy all</button><button class="clear" id="clearHist" type="button">Clear all</button></div></div>
+    <div class="hist-h"><h2>History</h2><div class="hist-btns"><button class="clear" id="shareAll" type="button">Share all</button><button class="clear" id="copyAll" type="button">Copy all</button><button class="clear" id="clearHist" type="button">Clear all</button></div></div>
     <p class="hist-note" id="histNote">Row pe tap karo, wapas khul jaayega.</p>
     <ul id="histList"></ul>
   </div>
@@ -568,7 +579,7 @@ footer strong{color:var(--ink);font-weight:600}
       <li><h3><a href="#area" data-go="area">Sq Ft Area Calculator</a></h3><p>Length aur Width se sq ft aur sq m. Inch ya mm, dono se same result. Plywood, glass aur shutter ke liye.</p></li>
     </ul>
   </div>
-  <p style="margin-top:14px">Sab mein real-time result, ek tap mein Copy, last 5 History aur offline support. Free hai, login nahi chahiye.</p>
+  <p style="margin-top:14px">Sab mein real-time result, ek tap mein Copy aur Share, last 10 History aur offline support. Free hai, login nahi chahiye.</p>
 </section>
 
 <section class="read" aria-labelledby="h-use">
@@ -576,7 +587,7 @@ footer strong{color:var(--ink);font-weight:600}
   <ol class="guide">
     <li><div>
       <h3>Inch → MM</h3>
-      <p>Size inch-soot mein hai toh <code>36"5</code> likho (36 inch 5 soot). Quote nahi mil raha toh box ke andar wala <code>"</code> button dabao. Sirf inch hai toh <code>18</code> likho. <code>36 5</code> ya <code>36-5</code> likhoge toh bhi chalega. Aadha soot ho toh <code>36"5.5</code>.</p>
+      <p>Size inch-soot mein hai toh <code>36"5</code> likho (36 inch 5 soot). Quote nahi mil raha toh box ke andar wala <code>"</code> button dabao. Sirf inch hai toh <code>18</code> likho. <code>24 1/2</code> bhi chalega (1/2 inch = 4 soot). Aadha soot ke liye <code>36"5.5</code>.</p>
     </div></li>
     <li><div>
       <h3>MM → Inch</h3>
@@ -591,8 +602,8 @@ footer strong{color:var(--ink);font-weight:600}
       <p>Unit chuno, phir Length aur Width likho. Sq ft bada dikhega, sq m uske neeche. <code>36"</code> × <code>48"</code> = 12 sq ft. Inch likho ya MM, result same aata hai.</p>
     </div></li>
     <li><div>
-      <h3>Copy aur History</h3>
-      <p>Result ke paas <strong>Copy</strong> dabao. Last 5 results History mein rehte hain. <strong>Clear</strong> se box khaali ho jaata hai.</p>
+      <h3>Copy, Share aur History</h3>
+      <p>Result ke paas <strong>Copy</strong> dabao, ya <strong>Share</strong> dabao toh result site ke link ke saath jaayega. Last 10 results History mein rehte hain, tap karke wapas khol sakte ho. <strong>Clear</strong> se box khaali ho jaata hai.</p>
     </div></li>
   </ol>
 </section>
@@ -629,6 +640,7 @@ footer strong{color:var(--ink);font-weight:600}
   <details><summary>36 inch 5 soot kitne mm hota hai?</summary><p>36"5 = 36.625 inch = 930.275 mm, round hoke 930 mm.</p></details>
   <details><summary>27"4 aur 27.4 mein kya fark hai?</summary><p>27"4 matlab 27 inch 4 soot, yaani 27.5 inch (699 mm). 27.4 matlab 27.4 inch (696 mm). Soot ko decimal bana dene se yahi galti hoti hai.</p></details>
   <details><summary>Soot 0 se 7 tak hi kyun hota hai?</summary><p>Kyunki 8 soot milke ek poora inch ban jaata hai. 27"8 ki jagah 28" likhte hain.</p></details>
+  <details><summary>1/2 inch ya 24 1/2 kitne soot hote hain?</summary><p>1/2 inch = 4 soot, 1/4 inch = 2 soot, 3/4 inch = 6 soot. Isliye 24 1/2 inch ko 24"4 likho.</p></details>
   <details><summary>Aadha soot kaise likhein?</summary><p>Soot ke baad .5 lagao, jaise 27"4.5. Yeh 27 inch 4.5 soot hai, yaani 700.09 mm, round hoke 700 mm.</p></details>
   <details><summary>MM kaise round hota hai?</summary><p>Nearest poore mm pe: 988.4 se 988, 988.6 se 989. Cutting mein 0.5 mm ka fark practically nahi padta.</p></details>
   <details><summary>Inch soot ka plus minus kaise karein?</summary><p>Plus Minus tab kholo, unit chuno, Size 1 aur Size 2 daalo, phir Plus ya Minus dabao. Jaise 12"4 + 8"6 = 21"2.</p></details>
@@ -642,7 +654,7 @@ footer strong{color:var(--ink);font-weight:600}
 
 <footer>
   <div class="f-row">
-    <span>Banaya <strong>Abbas Khan</strong> ne</span>
+    <span>Built by <strong>Mo Abbas Khan</strong></span>
     <a href="https://twitter.com/bhai_jaan_7" target="_blank" rel="noopener">X / Twitter</a>
     <a href="https://www.linkedin.com/in/mo-abbas-khan" target="_blank" rel="noopener">LinkedIn</a>
     <a href="privacy.html">Privacy</a>
@@ -661,7 +673,7 @@ const GA_ID = 'G-KM2QYNMMGB';   // Google Analytics ID. Khali chhodoge toh analy
 const SITE_URL = 'https://aeditworks.github.io/Inch-soot-mm-converter-/';
 /* ------------------------------------------- */
 
-const MM_PER_SOOT = 3.175, MM_PER_IN = 25.4, MAX_HIST = 5;
+const MM_PER_SOOT = 3.175, MM_PER_IN = 25.4, MAX_HIST = 10;
 const SQMM_PER_SQFT = 304.8 * 304.8;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -680,13 +692,26 @@ function norm(raw){
 function dec(s){ return /^\d{1,3}(?:,\d{3})+(?:\.\d*)?$/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.'); }
 
 /* ---------- parsing ---------- */
+/* "24 1/2" means 24"4 (soot = 1/8 inch). Returns {s} to use, {error}, or null */
+function fraction(raw){
+  let t = String(raw).trim();
+  if (!t.includes('"')) t = t.replace(/\s*\u00BD/, ' 1/2').replace(/\s*\u00BC/, ' 1/4').replace(/\s*\u00BE/, ' 3/4');
+  const m = t.match(/^(?:(\d+)[\s-]+)?(\d+)\s*\/\s*(\d+)\s*"?$/);
+  if (!m) return null;
+  const n = +m[2], d = +m[3];
+  if (!d) return { error: 'Fraction mein neeche ka number zero nahi ho sakta.' };
+  const soot = n * 8 / d;
+  if (soot >= 8) return { error: 'Fraction 1 inch se chhota likho, jaise 1/2 ya 3/4.' };
+  if ((soot * 2) % 1 !== 0) return { error: 'Yeh fraction soot mein nahi aata. 1/8 ke hisaab se likho, jaise 1/2, 3/4, 5/8.' };
+  return { s: (m[1] || '0') + '"' + soot };
+}
 /* "27 4" and "27-4" mean 27"4. The half sign means .5 */
 function sepFix(raw){
   const t = String(raw).trim().replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\u00BD/g, '.5');
   const m = t.match(/^(\d+)\s*-\s*(\d(?:\.5)?)$/) || t.match(/^(\d+)\s+(\d(?:\.5)?)$/);
   return m ? m[1] + '"' + m[2] : t;
 }
-const show = r => norm(sepFix(r));
+const show = r => { const f = fraction(r); return f && f.s ? f.s : norm(sepFix(r)); };
 function overflow(inch, st){
   let fix = '';
   if (/^\d+$/.test(inch) && /^[89]$/.test(st)) fix = (+inch + 1) + '"' + (+st - 8);
@@ -694,7 +719,9 @@ function overflow(inch, st){
 }
 const errText = p => p.error + (p.fix ? ' Kya ' + p.fix + ' likhna tha?' : '');
 function parseIS(raw){
-  const s = dec(norm(sepFix(raw)));
+  const fr = fraction(raw);
+  if (fr && fr.error) return fr;
+  const s = dec(norm(sepFix(fr ? fr.s : raw)));
   if (!s) return null;
   if (/['\u2018\u2019\u2032\u00B4`]/.test(s)) return { error: "' feet ka nishan hota hai. Yahan sirf inch aur soot chalte hain, jaise 36\"5." };
   let m;
@@ -859,6 +886,7 @@ function renderHist(){
   const ul = $('#histList'), has = hist.length > 0;
   $('#clearHist').style.display = has ? '' : 'none';
   $('#copyAll').style.display = has ? '' : 'none';
+  $('#shareAll').style.display = has ? '' : 'none';
   $('#histNote').style.display = has ? '' : 'none';
   if (!has) { ul.innerHTML = '<li class="h-empty">Copy dabaoge toh result yahan save ho jaayega.</li>'; return; }
   ul.innerHTML = hist.map((h, i) => {
@@ -957,6 +985,8 @@ document.addEventListener('click', e => {
   if (go) { e.preventDefault(); showTab(go.dataset.go, 'tap'); $('#tool').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const fix = e.target.closest('[data-fix]');
   if (fix) { const i = $('#in-is'); i.value = fix.dataset.fix; runIS(); i.focus(); return; }
+  const sh = e.target.closest('[data-share]');
+  if (sh) { const k = sh.dataset.share; if (last[k]) { saveHist(last[k]); shareText(last[k].input + ' = ' + last[k].result); } return; }
   const cp = e.target.closest('[data-copy]');
   if (cp) { const k = cp.dataset.copy; if (last[k]) { saveHist(last[k]); copyText(last[k].result); } return; }
   const ld = e.target.closest('[data-load]');
@@ -987,11 +1017,12 @@ $('#copyAll').addEventListener('click', () => {
 $('#clearHist').addEventListener('click', () => { hist = []; try { localStorage.removeItem('cvtr_h'); } catch (_) {} renderHist(); });
 
 /* ---------- share + install ---------- */
-$('#shareBtn').addEventListener('click', async () => {
-  const text = 'Inch-Soot-MM converter. 36"5 likho, seedha mm milega. Plus minus aur sq ft area bhi. Free.';
-  if (navigator.share) { try { await navigator.share({ title: 'Inch & Soot Converter', text, url: SITE_URL }); return; } catch (_) { return; } }
-  window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + SITE_URL), '_blank', 'noopener');
-});
+function shareText(text){
+  if (navigator.share) { navigator.share({ title: 'Inch & Soot Converter', text, url: SITE_URL }).catch(() => {}); return; }
+  window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + SITE_URL), '_blank', 'noopener');
+}
+$('#shareBtn').addEventListener('click', () => shareText('Inch-Soot-MM converter. 36"5 likho, seedha mm milega. Plus minus aur sq ft area bhi. Free.'));
+$('#shareAll').addEventListener('click', () => { if (hist.length) shareText(hist.map(h => h.input + ' = ' + h.result).join('\n')); });
 let deferred;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#installBtn').style.display = 'inline-flex'; });
 $('#installBtn').addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#installBtn').style.display = 'none'; });
@@ -1004,8 +1035,9 @@ if (isIOS && !standalone && !tipSeen) $('#iosTip').classList.add('on');
 $('#iosClose').addEventListener('click', () => { $('#iosTip').classList.remove('on'); try { localStorage.setItem('cvtr_ios', '1'); } catch (_) {} });
 
 /* ---------- soot chart ---------- */
+const RED = { 2: '1/4', 4: '1/2', 6: '3/4', 8: '1' };
 $('#chart').innerHTML = Array.from({ length: 8 }, (_, i) => i + 1).map(n =>
-  '<tr><td class="k">' + n + '</td><td>' + n + '/8"' + (n === 8 ? ' = 1"' : '') + '</td><td>' + fmt(n * MM_PER_SOOT, 3) + '</td></tr>').join('');
+  '<tr><td class="k">' + n + '</td><td>' + n + '/8"' + (RED[n] ? ' = ' + RED[n] + '"' : '') + '</td><td>' + fmt(n * MM_PER_SOOT, 3) + '</td></tr>').join('');
 
 /* ---------- optional analytics ---------- */
 if (/^G-[A-Z0-9]{6,}$/.test(GA_ID)) {
