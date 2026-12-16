@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aeditworks.github.io/Inch-soot-mm-converter-/sitemap.xml

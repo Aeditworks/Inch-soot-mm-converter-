@@ -680,6 +680,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (n, d) => String(Number(n.toFixed(d)));
 const rnd = x => Math.round(x + 1e-9);
+/* nearest half soot: soot 4.5 allowed, error max 0.8 mm instead of 1.6 mm */
+const halfSoot = x => Math.round(x * 2 + 1e-9) / 2;
 const fa = x => x >= 1 ? fmt(x, 2) : fmt(x, 3);
 
 /* iPhone/Android keyboards turn " into curly quotes. Normalise all of them. */
@@ -714,7 +716,7 @@ function sepFix(raw){
 const show = r => { const f = fraction(r); return f && f.s ? f.s : norm(sepFix(r)); };
 function overflow(inch, st){
   let fix = '';
-  if (/^\d+$/.test(inch) && /^[89]$/.test(st)) fix = (+inch + 1) + '"' + (+st - 8);
+  if (/^\d+$/.test(inch) && /^[89]$/.test(st)) { const left = +st - 8; fix = (+inch + 1) + '"' + (left || ''); }
   return { error: 'Soot 0 se 7 hi hota hai (8 soot = 1 inch). Aapne ' + st + ' likha.', fix: fix };
 }
 const errText = p => p.error + (p.fix ? ' Kya ' + p.fix + ' likhna tha?' : '');
@@ -819,7 +821,7 @@ function runMM(){
   how.textContent = '';
   if (!p) { last.mm = null; setBlade('mm', null); return; }
   if (p.error) { last.mm = null; setBlade('mm', { error: p.error }); return; }
-  const n = rnd(p.mm / MM_PER_SOOT), res = fmtIS(n);
+  const n = halfSoot(p.mm / MM_PER_SOOT), res = fmtIS(n);
   last.mm = { input: fmt(p.mm, 3) + ' mm', result: res, tab: 'mm', vals: [raw.trim()] };
   setBlade('mm', { big: res });
   how.textContent = fmt(p.mm, 3) + ' ÷ 25.4 = ' + fmt(p.mm / MM_PER_IN, 3) + ' in  →  nearest soot ' + res;
@@ -840,12 +842,12 @@ function runCalc(){
   if (total < -1e-9) { last.calc = null; setBlade('calc', { error: 'Result minus aa raha hai. Bada size pehle daalo.' }); return; }
   const t = Math.max(total, 0), sign = calc.op === '+' ? ' + ' : ' − ';
   if (calc.mode === 'is') {
-    const n = rnd(t), res = fmtIS(n);
+    const n = halfSoot(t), res = fmtIS(n);
     last.calc = { input: show(rawA) + sign + show(rawB), result: res, tab: 'calc', vals: [rawA.trim(), rawB.trim()], mode: 'is', op: calc.op };
     setBlade('calc', { big: res });
     how.textContent = n + ' soot  →  ' + Math.floor(n / 8) + ' inch ' + (n % 8) + ' soot  =  ' + rnd(t * MM_PER_SOOT) + ' mm';
   } else {
-    const n = rnd(t / MM_PER_SOOT);
+    const n = halfSoot(t / MM_PER_SOOT);
     last.calc = { input: fmt(a.mm, 3) + sign + fmt(b.mm, 3) + ' mm', result: rnd(t) + ' mm', tab: 'calc', vals: [rawA.trim(), rawB.trim()], mode: 'mm', op: calc.op };
     setBlade('calc', { big: String(rnd(t)), unit: 'mm' });
     how.textContent = '= ' + fmtIS(n) + '  (' + fmt(t / MM_PER_IN, 3) + ' in)';
