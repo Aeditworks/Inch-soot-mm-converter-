@@ -738,13 +738,13 @@ function fraction(raw){
   if ((soot * 2) % 1 !== 0) return { error: 'Yeh fraction soot mein nahi aata. 1/8 ke hisaab se likho, jaise 1/2, 3/4, 5/8.' };
   return { s: (m[1] || '0') + '"' + soot };
 }
-/* "27 4" and "27-4" mean 27"4. The half sign means .5 */
-function sepFix(raw){
+/* "27 4" or "27-4" is ambiguous (27.4 inch ya 27"4?). Never auto-convert; offer a Use button instead. The half sign means .5 */
+function ambigFix(raw){
   const t = String(raw).trim().replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\u00BD/g, '.5');
   const m = t.match(/^(\d+)\s*-\s*(\d(?:\.5)?)$/) || t.match(/^(\d+)\s+(\d(?:\.5)?)$/);
-  return m ? m[1] + '"' + m[2] : t;
+  return m ? m[1] + '"' + m[2] : '';
 }
-const show = r => { const f = fraction(r); return f && f.s ? f.s : norm(sepFix(r)); };
+const show = r => { const f = fraction(r); return f && f.s ? f.s : norm(r); };
 function overflow(inch, st){
   let fix = '';
   if (/^\d+$/.test(inch) && /^[89]$/.test(st)) { const left = +st - 8; fix = (+inch + 1) + '"' + (left || ''); }
@@ -754,7 +754,9 @@ const errText = p => p.error + (p.fix ? ' Kya ' + p.fix + ' likhna tha?' : '');
 function parseIS(raw){
   const fr = fraction(raw);
   if (fr && fr.error) return fr;
-  const s = dec(norm(sepFix(fr ? fr.s : raw)));
+  const amb = fr ? '' : ambigFix(raw);
+  if (amb) return { error: 'Space ya hyphen se number clear nahi hai. Decimal inch ke liye bindu lagao (jaise 36.6).', fix: amb };
+  const s = dec(norm(fr ? fr.s : raw));
   if (!s) return null;
   if (/['\u2018\u2019\u2032\u00B4`]/.test(s)) return { error: "' feet ka nishan hota hai. Yahan sirf inch aur soot chalte hain, jaise 36\"5." };
   let m;
