@@ -193,8 +193,9 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   --card:#FFFDF6;
   --ink:#191712;
   --ink-2:#5C5849;
-  --faint:#B2AC98;
+  --faint:#6F6A57;
   --line:#D8D2BF;
+  --line-ctl:#8E8772;
   --tape:#FFC21A;
   --tape-press:#E8AB00;
   --err:#A8211A;
@@ -226,7 +227,7 @@ svg{display:block;flex-shrink:0}
 .brand svg{border-radius:9px}
 .brand b{font-family:var(--f-num);font-weight:700;font-size:22px;line-height:1;letter-spacing:.005em;white-space:nowrap}
 .top-actions{display:flex;gap:8px}
-.chip-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 13px;border:1.5px solid var(--line);border-radius:var(--r-ctl);background:var(--card);font-weight:600;font-size:14.5px;transition:background .15s,border-color .15s}
+.chip-btn{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 13px;border:1.5px solid var(--line);border-radius:var(--r-ctl);background:var(--card);font-weight:600;font-size:14.5px;transition:background .15s,border-color .15s}
 .chip-btn:hover{border-color:var(--ink)}
 .chip-btn:active{background:var(--paper-2)}
 #installBtn{display:none}
@@ -253,7 +254,7 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 
 .what-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .what{font-size:16px;font-weight:600;color:var(--ink)}
-.clr{height:36px;padding:0 4px;font-weight:600;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;flex-shrink:0}
+.clr{min-height:44px;min-width:44px;padding:0 4px;font-weight:600;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
 .clr:hover{color:var(--err)}
 
 .lbl{display:block;font-size:13.5px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
@@ -261,7 +262,7 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .field{position:relative}
 .field input{
   width:100%;height:64px;padding:0 62px 0 16px;
-  background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-ctl);
+  background:var(--paper);border:1.5px solid var(--line-ctl);border-radius:var(--r-ctl);
   font-family:var(--f-num);font-weight:700;font-size:32px;letter-spacing:.01em;
   font-variant-numeric:tabular-nums lining-nums;
   transition:border-color .15s,background .15s;
@@ -279,7 +280,7 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 
 .nudge{margin-top:10px;padding:10px 12px;border-radius:var(--r-ctl);background:var(--paper-2);font-size:14.5px;line-height:1.4;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .nudge[hidden]{display:none}
-.nudge button{height:36px;padding:0 14px;border-radius:9px;background:var(--ink);color:var(--paper);font-weight:600;font-size:14.5px}
+.nudge button{min-height:44px;padding:0 14px;border-radius:9px;background:var(--ink);color:var(--paper);font-weight:600;font-size:14.5px}
 .nudge button:active{background:#000}
 
 /* result blade */
@@ -298,8 +299,8 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .errtxt{font-size:15.5px;font-weight:600;line-height:1.35}
 .blade-btns{display:none;align-items:center;gap:6px;flex-shrink:0}
 .blade.ok .blade-btns{display:flex}
-.copy{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 13px;border-radius:var(--r-ctl);background:var(--ink);color:var(--paper);font-weight:600;font-size:15px}
-.shr{width:42px;height:42px;border-radius:var(--r-ctl);display:grid;place-items:center;border:1.5px solid var(--ink);color:var(--ink)}
+.copy{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 13px;border-radius:var(--r-ctl);background:var(--ink);color:var(--paper);font-weight:600;font-size:15px}
+.shr{width:44px;height:44px;border-radius:var(--r-ctl);display:grid;place-items:center;border:1.5px solid var(--ink);color:var(--ink)}
 .copy:active{background:#000;transform:translateY(1px)}
 .shr:active{background:rgba(25,23,18,.12)}
 .ticks{position:absolute;left:0;right:0;bottom:0;height:16px;pointer-events:none;opacity:.8;
@@ -313,12 +314,12 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 
 /* unit + sign switches */
 .seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:var(--paper-2);border-radius:10px}
-.seg button{height:40px;padding:0 15px;border-radius:8px;font-weight:600;font-size:14.5px;color:var(--ink-2);white-space:nowrap}
+.seg button{min-height:44px;padding:0 15px;border-radius:8px;font-weight:600;font-size:14.5px;color:var(--ink-2);white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .seg button:not([aria-pressed="true"]):hover{color:var(--ink)}
 .seg-unit{margin-bottom:12px}
 .signrow{display:flex;justify-content:center;margin:10px 0}
-.seg-sign button{height:38px;padding:0 12px;display:inline-flex;align-items:center;gap:7px;font-size:16px}
+.seg-sign button{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;gap:7px;font-size:16px}
 .seg-sign button b{font-family:var(--f-num);font-weight:700;font-size:28px;line-height:1;padding-bottom:3px}
 
 /* unit visibility inside calc + area */
@@ -330,7 +331,7 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .axy .field input{height:58px;font-size:28px;padding:0 50px 0 12px}
 #p-area[data-umode="mm"] .axy .field input{padding-right:40px}
 .axy .field input::placeholder{font-size:15.5px}
-.axy .field .q{width:40px;height:40px;font-size:26px;right:6px}
+.axy .field .q{width:44px;height:44px;font-size:26px;right:4px}
 .axy .field .u{font-size:16px;right:10px}
 .times{height:58px;display:grid;place-items:center;font-family:var(--f-num);font-weight:700;font-size:26px;color:var(--ink-2);padding:0 2px}
 
@@ -338,18 +339,18 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .hist{margin-top:24px;padding-top:10px;border-top:1.5px solid var(--line)}
 .hist-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
 .hist-h h2{font-family:var(--f-num);font-weight:700;font-size:18px}
-.clear{height:36px;padding:0 4px;font-weight:600;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.clear{min-height:44px;padding:0 4px;font-weight:600;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center}
 .clear:hover{color:var(--err)}
 .hist ul{list-style:none}
 .hist li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}
 .hist li:last-child{border-bottom:0}
 .h-in{color:var(--ink-2);font-size:14.5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .h-out{font-family:var(--f-num);font-weight:700;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.h-load{flex:1;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;text-align:left;padding:7px 0}
+.h-load{flex:1;min-width:0;min-height:44px;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;text-align:left;padding:7px 0}
 button.h-load:hover .h-out{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .hist-btns{display:flex;gap:14px}
 .hist-note{font-size:13px;color:var(--ink-2);margin:0 0 2px}
-.h-cp{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;color:var(--ink-2)}
+.h-cp{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;color:var(--ink-2)}
 .h-cp:hover{background:var(--paper-2);color:var(--ink)}
 .h-empty{color:var(--ink-2);font-size:14.5px;padding:4px 0}
 
@@ -409,7 +410,7 @@ footer strong{color:var(--ink);font-weight:600}
 .ios-tip{display:none;margin-top:12px;padding:11px 13px;border-radius:var(--r-ctl);background:var(--paper-2);font-size:14.5px;color:var(--ink-2);gap:10px;align-items:flex-start;justify-content:space-between}
 .ios-tip.on{display:flex}
 .ios-tip strong{color:var(--ink);font-weight:600}
-.ios-tip button{height:34px;padding:0 8px;font-weight:600;text-decoration:underline;flex-shrink:0}
+.ios-tip button{min-height:44px;padding:0 8px;font-weight:600;text-decoration:underline;flex-shrink:0}
 
 .nojs{margin:12px 0;padding:12px 14px;border-radius:var(--r-ctl);background:var(--err-bg);color:var(--err);font-weight:600}
 
