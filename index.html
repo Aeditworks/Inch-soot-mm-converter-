@@ -97,7 +97,7 @@
           "name": "36 inch 5 soot kitne mm hota hai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "36\"5 = 36.625 inch = 930.275 mm, round hoke 930 mm."
+            "text": "36\"5 = 36.625 inch = 930.275 mm exact, nearest mm par 930 mm."
           }
         },
         {
@@ -105,7 +105,7 @@
           "name": "27\"4 aur 27.4 mein kya fark hai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "27\"4 matlab 27 inch 4 soot, yaani 27.5 inch (699 mm). 27.4 matlab 27.4 inch (696 mm). Soot ko decimal bana dene se yahi galti hoti hai."
+            "text": "27\"4 matlab 27 inch 4 soot, yaani 27.5 inch = 698.5 mm exact (nearest mm 699 mm). 27.4 matlab 27.4 inch = 695.96 mm exact (nearest mm 696 mm). Soot ko decimal bana dene se yahi galti hoti hai."
           }
         },
         {
@@ -129,7 +129,7 @@
           "name": "Aadha soot kaise likhein?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Soot ke baad .5 lagao, jaise 27\"4.5. Yeh 27 inch 4.5 soot hai, yaani 700.09 mm, round hoke 700 mm."
+            "text": "Soot ke baad .5 lagao, jaise 27\"4.5. Yeh 27 inch 4.5 soot hai, yaani 700.0875 mm exact, nearest mm par 700 mm."
           }
         },
         {
@@ -137,7 +137,7 @@
           "name": "MM kaise round hota hai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nearest poore mm pe: 988.4 se 988, 988.6 se 989. Cutting mein 0.5 mm ka fark practically nahi padta."
+            "text": "Result nearest poore mm par round hota hai. Jaise 27\"4 = 27.5 inch × 25.4 = 698.5 mm exact, display par 699 mm. 988.4 mm se 988 mm, 988.6 mm se 989 mm. Exact value result ke neeche dikhti hai. Kitna fark chalta hai yeh material, machine aur application par depend karta hai — glass, aluminium, uPVC aur wood ki tolerance alag hoti hai. Final cut se pehle apni shop ya drawing ki tolerance check karo."
           }
         },
         {
@@ -304,6 +304,8 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .unit{font-family:var(--f-num);font-weight:700;font-size:24px}
 /* second result (sq m) sits apart from the first, with a rule between */
 .subnum{flex-basis:100%;margin-top:10px;padding-top:8px;border-top:2px solid rgba(25,23,18,.28);font-family:var(--f-num);font-weight:700;font-size:24px;line-height:1.05}
+/* exact value shown under the rounded main result */
+.exact{flex-basis:100%;font-size:11.5px;font-weight:600;line-height:1.25;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .ph{font-size:16px;font-weight:500;font-style:italic}
 .errtxt{font-size:15.5px;font-weight:600;line-height:1.35}
 .blade-btns{display:none;align-items:center;gap:6px;flex-shrink:0}
@@ -508,7 +510,7 @@ footer strong{color:var(--ink);font-weight:600}
       <input id="in-is" type="text" inputmode="decimal" placeholder='jaise 36"5' autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
       <button class="q" type="button" data-q="in-is" aria-label="Inch ka nishan daalo" onpointerdown="event.preventDefault()">"</button>
     </div>
-    <p class="hint">36"5 = 36 inch 5 soot. 1 soot = 1/8 inch, sirf 0 se 7. Aadha inch = 4 soot.</p>
+    <p class="hint">36"5 = 36 inch 5 soot. 1 soot = 1/8 inch, sirf 0 se 7. Aadha inch = 4 soot. Result nearest mm me round hota hai; exact value neeche dikhti hai.</p>
     <div class="nudge" id="nudge-is" hidden></div>
     <div class="blade" id="bl-is"><div class="blade-main" role="status" aria-live="polite"></div><div class="blade-btns"><button class="copy" type="button" data-copy="is"></button><button class="shr" type="button" data-share="is" aria-label="Share result with link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div class="ticks"></div></div>
     <p class="how" id="how-is"></p>
@@ -600,7 +602,7 @@ footer strong{color:var(--ink);font-weight:600}
     <p class="fg">Convert</p>
     <ul class="flist">
       <li><h3><a href="#inch" data-go="is">Inch Soot to MM Converter</a></h3><p>36"5 jaisa size likho, seedha mm milega. 27"4 aur 27.4 ki galti nahi hogi.</p></li>
-      <li><h3><a href="#mm" data-go="mm">MM to Inch Soot Converter</a></h3><p>1200 mm likho, 47"2 jaisa result milega. Nearest soot tak round hota hai.</p></li>
+      <li><h3><a href="#mm" data-go="mm">MM to Inch Soot Converter</a></h3><p>1200 mm likho, 47"2 jaisa result milega. Nearest 0.5 soot tak round hota hai.</p></li>
     </ul>
   </div>
   <div class="fgroup">
@@ -641,14 +643,14 @@ footer strong{color:var(--ink);font-weight:600}
 
 <section class="read" aria-labelledby="h-diff">
   <h2 class="sec" id="h-diff">27"4 aur 27.4 same nahi hain</h2>
-  <p>Calculator soot nahi samajhta, isliye 22"6 ko log 22.6 likh dete hain. Digits same, value alag. 27"4 aur 27.4 mein 3 mm ka farq hai, glass ya frame fit karne ke liye itna kaafi hai. 27 inch 4 soot hai toh <strong>27"4</strong> likho. 27.5 likhoge toh bhi sahi result milega, par jo size haath mein hai wahi likho.</p>
+  <p>Calculator soot nahi samajhta, isliye 22"6 ko log 22.6 likh dete hain. Digits same, value alag. 27"4 aur 27.4 mein 2.54 mm ka farq hai (exact 698.5 mm vs 695.96 mm). Glass ya frame fit me itna fark fit bigaad sakta hai. 27 inch 4 soot hai toh <strong>27"4</strong> likho. 27.5 likhoge toh bhi sahi result milega, par jo size haath mein hai wahi likho.</p>
   <table class="tbl">
-    <thead><tr><th>Likha</th><th>Matlab</th><th>MM</th></tr></thead>
+    <thead><tr><th>Likha</th><th>Matlab</th><th>MM (exact → rounded)</th></tr></thead>
     <tbody>
-      <tr class="good"><td class="k">27"4</td><td>27 inch 4 soot (27.5 in)</td><td>699</td></tr>
-      <tr><td class="k">27.4</td><td>27.4 inch</td><td>696</td></tr>
-      <tr class="good"><td class="k">22"6</td><td>22 inch 6 soot (22.75 in)</td><td>578</td></tr>
-      <tr><td class="k">22.6</td><td>22.6 inch</td><td>574</td></tr>
+      <tr class="good"><td class="k">27"4</td><td>27 inch 4 soot (27.5 in)</td><td>698.5 → 699</td></tr>
+      <tr><td class="k">27.4</td><td>27.4 inch</td><td>695.96 → 696</td></tr>
+      <tr class="good"><td class="k">22"6</td><td>22 inch 6 soot (22.75 in)</td><td>577.85 → 578</td></tr>
+      <tr><td class="k">22.6</td><td>22.6 inch</td><td>574.04 → 574</td></tr>
     </tbody>
   </table>
 </section>
@@ -668,12 +670,12 @@ footer strong{color:var(--ink);font-weight:600}
   <h2 class="sec" id="h-faq">FAQ</h2>
   <details><summary>1 inch mein kitne soot hote hain?</summary><p>1 inch mein 8 soot hote hain. Matlab 1 soot = 1/8 inch = 3.175 mm.</p></details>
   <details><summary>1 soot kitne mm ka hota hai?</summary><p>1 soot = 1/8 inch = 3.175 mm. 8 soot milke 1 inch (25.4 mm) banta hai. Soot ko sooter ya सूत bhi bolte hain.</p></details>
-  <details><summary>36 inch 5 soot kitne mm hota hai?</summary><p>36"5 = 36.625 inch = 930.275 mm, round hoke 930 mm.</p></details>
-  <details><summary>27"4 aur 27.4 mein kya fark hai?</summary><p>27"4 matlab 27 inch 4 soot, yaani 27.5 inch (699 mm). 27.4 matlab 27.4 inch (696 mm). Soot ko decimal bana dene se yahi galti hoti hai.</p></details>
+  <details><summary>36 inch 5 soot kitne mm hota hai?</summary><p>36"5 = 36.625 inch = 930.275 mm exact, nearest mm par 930 mm.</p></details>
+  <details><summary>27"4 aur 27.4 mein kya fark hai?</summary><p>27"4 matlab 27 inch 4 soot, yaani 27.5 inch = 698.5 mm exact (nearest mm 699 mm). 27.4 matlab 27.4 inch = 695.96 mm exact (nearest mm 696 mm). Soot ko decimal bana dene se yahi galti hoti hai.</p></details>
   <details><summary>Soot 0 se 7 tak hi kyun hota hai?</summary><p>Kyunki 8 soot milke ek poora inch ban jaata hai. 27"8 ki jagah 28" likhte hain.</p></details>
   <details><summary>1/2 inch ya 24 1/2 kitne soot hote hain?</summary><p>1/2 inch = 4 soot, 1/4 inch = 2 soot, 3/4 inch = 6 soot. Isliye 24 1/2 inch ko 24"4 likho.</p></details>
-  <details><summary>Aadha soot kaise likhein?</summary><p>Soot ke baad .5 lagao, jaise 27"4.5. Yeh 27 inch 4.5 soot hai, yaani 700.09 mm, round hoke 700 mm.</p></details>
-  <details><summary>MM kaise round hota hai?</summary><p>Nearest poore mm pe: 988.4 se 988, 988.6 se 989. Cutting mein 0.5 mm ka fark practically nahi padta.</p></details>
+  <details><summary>Aadha soot kaise likhein?</summary><p>Soot ke baad .5 lagao, jaise 27"4.5. Yeh 27 inch 4.5 soot hai, yaani 700.0875 mm exact, nearest mm par 700 mm.</p></details>
+  <details><summary>MM kaise round hota hai?</summary><p>Result nearest poore mm par round hota hai. Jaise 27"4 = 27.5 inch × 25.4 = 698.5 mm exact, display par 699 mm. 988.4 mm se 988 mm, 988.6 mm se 989 mm. Exact value result ke neeche dikhti hai. Kitna fark chalta hai yeh material, machine aur application par depend karta hai — glass, aluminium, uPVC aur wood ki tolerance alag hoti hai. Final cut se pehle apni shop ya drawing ki tolerance check karo.</p></details>
   <details><summary>Inch soot ka plus minus kaise karein?</summary><p>Plus Minus tab kholo, unit chuno, Size 1 aur Size 2 daalo, phir Plus ya Minus dabao. Jaise 12"4 + 8"6 = 21"2.</p></details>
   <details><summary>Inch ya mm se sq ft kaise nikalte hain?</summary><p>Area tab mein Length aur Width inch-soot ya mm mein daalo. Jaise 36" × 48" = 12 sq ft (1.115 sq m). Formula: length × width (mm) ÷ 92903 = sq ft.</p></details>
   <details><summary>1 sq ft kitne sq m ka hota hai?</summary><p>1 sq ft = 0.0929 sq m. 1 sq m = 10.764 sq ft.</p></details>
@@ -814,7 +816,7 @@ function setBlade(id, p){
   if (!p) { main.innerHTML = '<span class="ph">' + esc(demoText(id)) + '</span>'; cp.textContent = ''; return; }
   if (p.error) { b.classList.add('bad'); main.innerHTML = '<span class="errtxt">' + esc(p.error) + '</span>'; cp.textContent = ''; return; }
   b.classList.add('ok');
-  main.innerHTML = '<span class="num">' + esc(p.big) + '</span>' + (p.unit ? '<span class="unit">' + esc(p.unit) + '</span>' : '') + (p.sub ? '<span class="subnum">' + esc(p.sub) + '</span>' : '');
+  main.innerHTML = '<span class="num">' + esc(p.big) + '</span>' + (p.unit ? '<span class="unit">' + esc(p.unit) + '</span>' : '') + (p.exact ? '<span class="exact">' + esc(p.exact) + '</span>' : '') + (p.sub ? '<span class="subnum">' + esc(p.sub) + '</span>' : '');
   cp.innerHTML = ICON_COPY + 'Copy';
 }
 
@@ -831,11 +833,12 @@ function runIS(){
     }
     return;
   }
-  const mm = rnd(p.mm);
+  const mm = rnd(p.mm), exact = fmt(p.mm, 8);
   last.is = { input: show(raw).replace(/\.$/, ''), result: mm + ' mm', tab: 'is', vals: [raw.trim()] };
-  setBlade('is', { big: String(mm), unit: 'mm' });
-  if (p.kind === 'is') how.textContent = fmt(p.inch, 3) + ' + ' + p.soot + '/8 = ' + fmt(p.eighths / 8, 4) + ' in  ×  25.4 = ' + fmt(p.mm, 2) + ' mm';
-  else how.textContent = fmt(p.inch, 4) + ' in  ×  25.4 = ' + fmt(p.mm, 2) + ' mm';
+  setBlade('is', { big: String(mm), unit: 'mm', exact: 'Exact ' + exact + ' mm' });
+  const roundTxt = Math.abs(p.mm - mm) < 1e-9 ? exact + ' mm (exact, no rounding)' : exact + ' mm exact → ' + mm + ' mm rounded';
+  if (p.kind === 'is') how.textContent = fmt(p.inch, 3) + ' + ' + p.soot + '/8 = ' + fmt(p.eighths / 8, 4) + ' in × 25.4 = ' + roundTxt;
+  else how.textContent = fmt(p.inch, 4) + ' in × 25.4 = ' + roundTxt;
   /* the core mistake: 27.4 typed when 27"4 was meant */
   const m = p.src && p.src.match(/^(\d+)\.([1-7])$/);
   if (m) {
@@ -854,7 +857,7 @@ function runMM(){
   const n = halfSoot(p.mm / MM_PER_SOOT), res = fmtIS(n);
   last.mm = { input: fmt(p.mm, 3) + ' mm', result: res, tab: 'mm', vals: [raw.trim()] };
   setBlade('mm', { big: res });
-  how.textContent = fmt(p.mm, 3) + ' ÷ 25.4 = ' + fmt(p.mm / MM_PER_IN, 3) + ' in  →  nearest soot ' + res;
+  how.textContent = fmt(p.mm, 3) + ' ÷ 25.4 = ' + fmt(p.mm / MM_PER_IN, 3) + ' in  →  nearest 0.5 soot ' + res;
 }
 
 /* ---------- plus / minus ---------- */
@@ -875,7 +878,8 @@ function runCalc(){
     const n = halfSoot(t), res = fmtIS(n);
     last.calc = { input: show(rawA) + sign + show(rawB), result: res, tab: 'calc', vals: [rawA.trim(), rawB.trim()], mode: 'is', op: calc.op };
     setBlade('calc', { big: res });
-    how.textContent = n + ' soot  →  ' + Math.floor(n / 8) + ' inch ' + (n % 8) + ' soot  =  ' + rnd(t * MM_PER_SOOT) + ' mm';
+    const exactMM = fmt(n * MM_PER_SOOT, 8), roundMM = rnd(n * MM_PER_SOOT);
+    how.textContent = n + ' soot = ' + Math.floor(n / 8) + ' inch ' + (n % 8) + ' soot = ' + (Math.abs(n * MM_PER_SOOT - roundMM) < 1e-9 ? exactMM + ' mm (exact, no rounding)' : exactMM + ' mm exact → ' + roundMM + ' mm rounded');
   } else {
     const n = halfSoot(t / MM_PER_SOOT);
     last.calc = { input: fmt(a.mm, 3) + sign + fmt(b.mm, 3) + ' mm', result: rnd(t) + ' mm', tab: 'calc', vals: [rawA.trim(), rawB.trim()], mode: 'mm', op: calc.op };
