@@ -208,7 +208,10 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 
 body{
   font-family:var(--f-body);font-weight:500;font-size:16px;line-height:1.5;
-  color:var(--ink);background:var(--paper);
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(25,23,18,.08) 1px,transparent 1.2px);
+  background-size:16px 16px;
   min-height:100dvh;
   caret-color:var(--ink);
 }
@@ -223,7 +226,7 @@ svg{display:block;flex-shrink:0}
 
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 10px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit;padding:4px;margin:-4px;min-height:44px}
 .brand svg{border-radius:9px}
 .brand b{font-family:var(--f-num);font-weight:700;font-size:22px;line-height:1;letter-spacing:.005em;white-space:nowrap}
 .top-actions{display:flex;gap:8px}
@@ -233,20 +236,23 @@ svg{display:block;flex-shrink:0}
 #installBtn{display:none}
 
 /* intro */
-.intro{padding:4px 0 14px}
+.intro{padding:4px 0 18px}
+.intro .eyebrow{display:inline-flex;align-items:center;gap:7px;margin:0 0 7px;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+.intro .eyebrow::before{content:"";width:16px;height:4px;border-radius:2px;background:var(--tape)}
 h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-height:1.04;letter-spacing:-.005em}
 .intro p{margin-top:5px;color:var(--ink-2);font-size:15.5px}
 .intro strong{color:var(--ink);font-weight:600}
 
 /* tool card */
-.tool{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-card);padding:14px}
+.tool{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-card);padding:16px}
 
 /* tabs: two groups, convert and calculate */
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tg-l{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:0 0 4px 3px}
+.tg-l{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.45;color:var(--ink-2);border:1px solid var(--line-ctl);border-radius:999px;padding:2px 9px;margin:0 0 6px 1px}
 .tg-b{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:var(--paper-2);border-radius:var(--r-ctl)}
-.tab{height:44px;border-radius:9px;font-weight:600;font-size:14px;line-height:1.1;color:var(--ink-2);transition:background .15s,color .15s;padding:0 2px;white-space:nowrap}
+.tab{position:relative;height:44px;border-radius:9px;font-weight:600;font-size:14px;line-height:1.1;color:var(--ink-2);transition:background .15s,color .15s;padding:0 2px;white-space:nowrap}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:50%;bottom:5px;width:18px;height:3px;border-radius:2px;background:var(--tape);transform:translateX(-50%)}
 .tab:not([aria-selected="true"]):hover{color:var(--ink)}
 
 .panel{padding-top:14px}
@@ -284,12 +290,15 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .nudge button:active{background:#000}
 
 /* result blade */
-.blade{position:relative;overflow:hidden;margin-top:12px;min-height:100px;padding:14px 14px 28px;border-radius:var(--r-ctl);
+.blade{position:relative;overflow:hidden;margin-top:12px;min-height:100px;padding:24px 14px 28px;border-radius:var(--r-ctl);
   background:var(--paper-2);color:var(--ink-2);
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   transition:background .2s,color .2s}
+.blade::before{content:"Result";position:absolute;top:9px;left:14px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .blade.ok{background:var(--tape);color:var(--ink)}
+.blade.ok::before{color:var(--ink)}
 .blade.bad{background:var(--err-bg);color:var(--err)}
+.blade.bad::before{color:var(--err)}
 .blade-main{min-width:0;flex:1;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
 .num{font-family:var(--f-num);font-weight:700;font-size:clamp(42px,12.5vw,54px);line-height:.98;letter-spacing:.005em;font-variant-numeric:tabular-nums lining-nums;word-break:break-all}
 .unit{font-family:var(--f-num);font-weight:700;font-size:24px}
@@ -359,21 +368,22 @@ button.h-load:hover .h-out{text-decoration:underline;text-decoration-thickness:1
 .ad:empty{display:none}
 
 /* content below the tool: small, quiet, in a clear order */
-section.read{margin-top:30px}
+section.read{margin-top:36px}
 h2.sec{font-family:var(--f-num);font-weight:700;font-size:24px;line-height:1.1;margin-bottom:8px}
-.read p{color:var(--ink-2);font-size:15px;line-height:1.55;max-width:62ch}
+h2.sec::before{content:"";display:inline-block;width:16px;height:4px;border-radius:2px;background:var(--tape);vertical-align:middle;margin:0 8px 3px 0}
+.read p{color:var(--ink-2);font-size:15px;line-height:1.6;max-width:62ch}
 .read p+p{margin-top:8px}
 .read strong{color:var(--ink);font-weight:600}
 .read code{font-family:var(--f-num);font-weight:700;font-size:1.12em;color:var(--ink);background:var(--paper-2);padding:0 5px;border-radius:5px}
 
 .fgroup{margin-top:14px}
 .fgroup+.fgroup{margin-top:16px}
-.fg{font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.read .fg{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.45;color:var(--ink-2);border:1px solid var(--line-ctl);border-radius:999px;padding:2px 9px;margin-bottom:8px}
 .flist{list-style:none;border-top:1.5px solid var(--line)}
 .flist li{padding:11px 0;border-bottom:1px solid var(--line)}
 .flist li:last-child{border-bottom:1.5px solid var(--line)}
 .flist h3{font-family:var(--f-num);font-weight:700;font-size:19px;line-height:1.15}
-.flist h3 a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--tape-press)}
+.flist h3 a{display:inline-block;padding:2px 3px;margin:-2px -3px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--ink);background:linear-gradient(transparent 55%,rgba(255,194,26,.55) 55%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .flist p{margin-top:2px}
 
 .tbl{width:100%;border-collapse:collapse;margin-top:10px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-ctl);overflow:hidden;font-variant-numeric:tabular-nums}
@@ -399,8 +409,8 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 0 12px;color:var(--ink-2);font-size:15px;max-width:62ch}
 
 footer{margin-top:36px;padding:18px 0 36px;border-top:1.5px solid var(--line);font-size:14px;color:var(--ink-2)}
-.f-row{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
-footer a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.f-row{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center}
+footer a{color:var(--ink);font-weight:600;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 footer strong{color:var(--ink);font-weight:600}
 .f-small{margin-top:8px;font-size:13px}
 
@@ -417,6 +427,21 @@ footer strong{color:var(--ink);font-weight:600}
 @media (max-width:440px){
   /* brand text actions ke neeche dab jaata hai (320-430px, Install button ke saath). Logo + H1 naam batate hain. */
   .brand b{display:none}
+  .tabs{gap:8px}
+  .tg-b{padding:2px;gap:2px}
+  .tab{font-size:13px;padding:0 1px}
+  .blade{gap:8px}
+  .blade-main{gap:5px}
+  .copy{padding:0 11px}
+}
+@media (min-width:341px) and (max-width:365px){
+  .tab{font-size:12.5px}
+}
+@media (max-width:350px){
+  .blade{padding-left:12px;padding-right:12px}
+  .blade::before{left:12px}
+  .num{font-size:40px}
+  .unit{font-size:22px}
 }
 @media (max-width:340px){
   .tabs{grid-template-columns:1fr}
@@ -450,6 +475,7 @@ footer strong{color:var(--ink);font-weight:600}
 
 <main>
 <div class="intro">
+  <p class="eyebrow">Inch · Soot · MM · Sq Ft</p>
   <h1>Inch Soot to MM Converter</h1>
   <p>Inch-soot se MM, MM se inch-soot, plus minus aur sq ft area. 36 inch 5 soot ko 36.625 ki jagah seedha <strong>36"5</strong> likho.</p>
 </div>
@@ -674,7 +700,6 @@ footer strong{color:var(--ink);font-weight:600}
 <script>
 'use strict';
 /* ---------- settings you can edit ---------- */
-const GA_ID = 'G-KM2QYNMMGB';   // Google Analytics ID. Khali chhodoge toh analytics band.
 const SITE_URL = 'https://aeditworks.github.io/Inch-soot-mm-converter-/';
 /* ------------------------------------------- */
 
@@ -1050,12 +1075,6 @@ $('#iosClose').addEventListener('click', () => { $('#iosTip').classList.remove('
 const RED = { 2: '1/4', 4: '1/2', 6: '3/4', 8: '1' };
 $('#chart').innerHTML = Array.from({ length: 8 }, (_, i) => i + 1).map(n =>
   '<tr><td class="k">' + n + '</td><td>' + n + '/8"' + (RED[n] ? ' = ' + RED[n] + '"' : '') + '</td><td>' + fmt(n * MM_PER_SOOT, 3) + '</td></tr>').join('');
-
-/* ---------- optional analytics ---------- */
-if (/^G-[A-Z0-9]{6,}$/.test(GA_ID)) {
-  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
-  window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', GA_ID);
-}
 
 /* ---------- init ---------- */
 renderHist(); TABS.forEach(k => RUN[k]());
