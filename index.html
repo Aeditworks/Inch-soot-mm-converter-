@@ -270,7 +270,7 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 }
 /* example text: clearly lighter than anything the user types */
 .field input::placeholder{font-family:var(--f-body);font-weight:500;font-style:italic;font-size:17px;letter-spacing:0;color:var(--faint);opacity:1}
-.field input:focus{outline:none;border-color:var(--ink);background:var(--card)}
+.field input:focus{border-color:var(--ink);background:var(--card)}
 .field .q{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:10px;background:var(--paper-2);font-family:var(--f-num);font-weight:700;font-size:30px;line-height:1;padding-top:4px;transition:background .15s}
 .field .q:hover{background:var(--tape)}
 .field .q:active{background:var(--tape-press)}
@@ -337,7 +337,7 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 
 /* history */
 .hist{margin-top:24px;padding-top:10px;border-top:1.5px solid var(--line)}
-.hist-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.hist-h{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin-bottom:4px}
 .hist-h h2{font-family:var(--f-num);font-weight:700;font-size:18px}
 .clear{min-height:44px;padding:0 4px;font-weight:600;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center}
 .clear:hover{color:var(--err)}
@@ -414,6 +414,10 @@ footer strong{color:var(--ink);font-weight:600}
 
 .nojs{margin:12px 0;padding:12px 14px;border-radius:var(--r-ctl);background:var(--err-bg);color:var(--err);font-weight:600}
 
+@media (max-width:440px){
+  /* brand text actions ke neeche dab jaata hai (320-430px, Install button ke saath). Logo + H1 naam batate hain. */
+  .brand b{display:none}
+}
 @media (max-width:340px){
   .tabs{grid-template-columns:1fr}
   .axy{grid-template-columns:1fr}
@@ -906,7 +910,7 @@ function restore(it){
   if (it.tab === 'area') setMode('area', area, it.mode || 'is');
   CLEAR[it.tab].forEach((sel, i) => { $(sel).value = it.vals[i] || ''; });
   RUN[it.tab]();
-  $('#tool').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  scrollToTool();
 }
 
 /* ---------- copy + toast ---------- */
@@ -923,6 +927,7 @@ function fb(text, done){
 }
 
 /* ---------- tabs ---------- */
+const scrollToTool = () => $('#tool').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 const TABS = ['is', 'mm', 'calc', 'area'];
 const FIRST = { is: '#in-is', mm: '#in-mm', calc: '#c-0', area: '#a-L' };
 const RUN = { is: runIS, mm: runMM, calc: runCalc, area: runArea };
@@ -985,7 +990,7 @@ document.addEventListener('click', e => {
     inp.setRangeText('"', s, en, 'end'); inp.dispatchEvent(new Event('input', { bubbles: true })); return;
   }
   const go = e.target.closest('[data-go]');
-  if (go) { e.preventDefault(); showTab(go.dataset.go, 'tap'); $('#tool').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (go) { e.preventDefault(); showTab(go.dataset.go, 'tap'); scrollToTool(); return; }
   const fix = e.target.closest('[data-fix]');
   if (fix) { const i = $('#in-is'); i.value = fix.dataset.fix; runIS(); i.focus(); return; }
   const sh = e.target.closest('[data-share]');
@@ -1017,7 +1022,11 @@ $('#copyAll').addEventListener('click', () => {
   const t = hist.map(h => h.input + ' = ' + h.result).join('\n'), done = () => toast('Copied ' + hist.length + ' results');
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(() => fb(t, done)); else fb(t, done);
 });
-$('#clearHist').addEventListener('click', () => { hist = []; try { localStorage.removeItem('cvtr_h'); } catch (_) {} renderHist(); });
+$('#clearHist').addEventListener('click', () => {
+  if (!hist.length) return;
+  if (!confirm('Saari history delete karein? Yeh wapas nahi aayegi.')) return;
+  hist = []; try { localStorage.removeItem('cvtr_h'); } catch (_) {} renderHist(); toast('History clear ho gayi');
+});
 
 /* ---------- share + install ---------- */
 function shareText(text){
