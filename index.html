@@ -294,7 +294,7 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .nudge button:active{background:#000}
 
 /* result blade */
-.blade{position:relative;overflow:hidden;margin-top:12px;min-height:100px;padding:24px 14px 28px;border-radius:var(--r-ctl);
+.blade{position:relative;overflow:hidden;margin-top:18px;min-height:100px;padding:24px 14px 28px;border-radius:var(--r-ctl);
   background:var(--paper-2);color:var(--ink-2);
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   transition:background .2s ease-out,color .2s ease-out}
@@ -768,7 +768,7 @@ function parseIS(raw){
   const fr = fraction(raw);
   if (fr && fr.error) return fr;
   const amb = fr ? '' : ambigFix(raw);
-  if (amb) return { error: String(raw).trim() + ' clear nahi hai. Decimal inch ke liye bindu lagao, jaise 36.6.', fix: amb };
+  if (amb) return { error: String(raw).trim() + ' clear nahi hai. Decimal inch ke liye point lagao, jaise 36.6.', fix: amb };
   const s = dec(norm(fr ? fr.s : raw));
   if (!s) return null;
   if (/['\u2018\u2019\u2032\u00B4`]/.test(s)) return { error: "' feet ka sign hai. Sirf inch-soot likho, jaise 36\"5." };
@@ -883,7 +883,7 @@ function runMM(){
 }
 
 /* ---------- plus / minus ---------- */
-const calc = { mode: 'is', op: '+' };
+const calc = { mode: 'is', op: '+', vals: { is: ['', ''], mm: ['', ''] } };
 function runCalc(){
   const rawA = $('#c-0').value, rawB = $('#c-1').value, how = $('#how-calc');
   how.textContent = ''; clearInvalid('calc');
@@ -911,7 +911,7 @@ function runCalc(){
 }
 
 /* ---------- area (sq ft + sq m) ---------- */
-const area = { mode: 'is' };
+const area = { mode: 'is', vals: { is: ['', ''], mm: ['', ''] } };
 function runArea(){
   const rawL = $('#a-L').value, rawW = $('#a-W').value, how = $('#how-area');
   how.textContent = ''; clearInvalid('area');
@@ -1007,13 +1007,14 @@ const PH = {
 };
 function setMode(panel, state, m){
   if (state.mode === m) return;
+  /* each unit keeps its own values: inch text never lands in the mm fields */
+  CLEAR[panel].forEach((sel, i) => { state.vals[state.mode][i] = $(sel).value; });
   state.mode = m;
   $('#p-' + panel).dataset.umode = m;
   const pre = panel === 'calc' ? 'mode-' : 'amode-';
   $('#' + pre + 'is').setAttribute('aria-pressed', m === 'is');
   $('#' + pre + 'mm').setAttribute('aria-pressed', m === 'mm');
-  /* values stay as typed; only the examples change */
-  CLEAR[panel].forEach((sel, i) => { $(sel).placeholder = PH[panel][m][i]; });
+  CLEAR[panel].forEach((sel, i) => { const el = $(sel); el.value = state.vals[m][i] || ''; el.placeholder = PH[panel][m][i]; });
   RUN[panel]();
 }
 
@@ -1061,7 +1062,12 @@ document.addEventListener('click', e => {
   const h = e.target.closest('[data-h]');
   if (h) { const it = hist[+h.dataset.h]; if (it) copyText(it.result); return; }
   const clr = e.target.closest('[data-clear]');
-  if (clr) { const k = clr.dataset.clear; CLEAR[k].forEach(s => { $(s).value = ''; }); RUN[k](); $(FIRST[k]).focus(); return; }
+  if (clr) {
+    const k = clr.dataset.clear;
+    CLEAR[k].forEach(s => { $(s).value = ''; });
+    if (k === 'calc' || k === 'area') { const st = k === 'calc' ? calc : area; st.vals[st.mode] = ['', '']; }
+    RUN[k](); $(FIRST[k]).focus(); return;
+  }
 });
 
 $('#mode-is').addEventListener('click', () => setMode('calc', calc, 'is'));
