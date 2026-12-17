@@ -137,7 +137,7 @@
           "name": "MM kaise round hota hai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Inch se mm me result nearest poore mm par round hota hai. Jaise 27\"4 = 27.5 inch × 25.4 = 698.5 mm exact, display par 699 mm. 988.4 mm se 988 mm, 988.6 mm se 989 mm. MM se inch-soot me (MM → Inch aur + / − me) main result nearest poore soot par round hota hai, actual inch value neeche dikhti hai. Input me aadha soot (jaise 10\"1.5) chalta hai. Fark material, machine aur kaam par depend karta hai. Glass, aluminium, uPVC aur wood ki tolerance alag hoti hai, isliye final cut se pehle apni shop ya drawing ki tolerance check kar lo."
+            "text": "Inch se mm me result nearest poore mm par round hota hai. Jaise 27\"4 = 27.5 inch × 25.4 = 698.5 mm exact, display par 699 mm. 988.4 mm se 988 mm, 988.6 mm se 989 mm. MM se inch-soot me (MM → Inch aur + / − me) main result nearest poore soot par round hota hai, exact inch value neeche dikhti hai. Input me aadha soot (jaise 10\"1.5) chalta hai. Fark material, machine aur kaam par depend karta hai. Glass, aluminium, uPVC aur wood ki tolerance alag hoti hai, isliye final cut se pehle apni shop ya drawing ki tolerance check kar lo."
           }
         },
         {
@@ -145,7 +145,7 @@
           "name": "MM ko inch-soot me kaise badlein?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MM → Inch tab me mm likho. Result nearest poore soot me aayega aur neeche actual inch value dikhegi. Jaise 258 mm = 10\"1 (Actual 10.1575 in)."
+            "text": "MM → Inch tab me mm likho. Result nearest poore soot me aayega aur neeche exact inch value dikhegi. Jaise 258 mm = 10\"1 (Exact 10.1575 in)."
           }
         },
         {
@@ -238,8 +238,7 @@ svg{display:block;flex-shrink:0}
 .brand svg{border-radius:9px}
 .brand b{font-family:var(--f-num);font-weight:700;font-size:22px;line-height:1;letter-spacing:.005em;white-space:nowrap}
 .top-actions{display:flex;gap:8px}
-.chip-btn{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 13px;border:1.5px solid var(--line);border-radius:var(--r-ctl);background:var(--card);font-weight:600;font-size:14.5px;transition:background .15s,border-color .15s}
-.chip-btn:hover{border-color:var(--ink)}
+.chip-btn{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 13px;border:1.5px solid var(--line-ctl);border-radius:var(--r-ctl);background:var(--card);font-weight:600;font-size:14.5px;transition:background .15s ease-out,border-color .15s ease-out}
 .chip-btn:active{background:var(--paper-2)}
 #installBtn{display:none}
 
@@ -258,10 +257,9 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tg-l{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.45;color:var(--ink-2);border:1px solid var(--line-ctl);border-radius:999px;padding:2px 9px;margin:0 0 6px 1px}
 .tg-b{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:var(--paper-2);border-radius:var(--r-ctl)}
-.tab{position:relative;height:44px;border-radius:9px;font-weight:600;font-size:14px;line-height:1.1;color:var(--ink-2);transition:background .15s,color .15s;padding:0 2px;white-space:nowrap}
+.tab{position:relative;height:44px;border-radius:9px;font-weight:600;font-size:14px;line-height:1.1;color:var(--ink-2);transition:background .15s ease-out,color .15s ease-out;padding:0 2px;white-space:nowrap}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
 .tab[aria-selected="true"]::after{content:"";position:absolute;left:50%;bottom:5px;width:18px;height:3px;border-radius:2px;background:var(--tape);transform:translateX(-50%)}
-.tab:not([aria-selected="true"]):hover{color:var(--ink)}
 
 .panel{padding-top:14px}
 .panel[hidden]{display:none}
@@ -269,7 +267,6 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .what-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .what{font-size:16px;font-weight:600;color:var(--ink)}
 .clr{min-height:44px;min-width:44px;padding:0 4px;font-weight:600;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
-.clr:hover{color:var(--err)}
 
 .lbl{display:block;font-size:13.5px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
 
@@ -279,14 +276,13 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
   background:var(--paper);border:1.5px solid var(--line-ctl);border-radius:var(--r-ctl);
   font-family:var(--f-num);font-weight:700;font-size:32px;letter-spacing:.01em;
   font-variant-numeric:tabular-nums lining-nums;
-  transition:border-color .15s,background .15s;
+  transition:border-color .15s ease-out,background .15s ease-out;
   -webkit-appearance:none;appearance:none;
 }
 /* example text: clearly lighter than anything the user types */
 .field input::placeholder{font-family:var(--f-body);font-weight:500;font-style:italic;font-size:17px;letter-spacing:0;color:var(--faint);opacity:1}
 .field input:focus{border-color:var(--ink);background:var(--card)}
-.field .q{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:10px;background:var(--paper-2);font-family:var(--f-num);font-weight:700;font-size:30px;line-height:1;padding-top:4px;transition:background .15s}
-.field .q:hover{background:var(--tape)}
+.field .q{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:10px;background:var(--paper-2);font-family:var(--f-num);font-weight:700;font-size:30px;line-height:1;padding-top:4px;transition:background .15s ease-out}
 .field .q:active{background:var(--tape-press)}
 .field .u{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-family:var(--f-num);font-weight:700;font-size:20px;color:var(--ink-2);pointer-events:none}
 
@@ -301,7 +297,7 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .blade{position:relative;overflow:hidden;margin-top:12px;min-height:100px;padding:24px 14px 28px;border-radius:var(--r-ctl);
   background:var(--paper-2);color:var(--ink-2);
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  transition:background .2s,color .2s}
+  transition:background .2s ease-out,color .2s ease-out}
 .blade::before{content:"Result";position:absolute;top:9px;left:14px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .blade.ok{background:var(--tape);color:var(--ink)}
 .blade.ok::before{color:var(--ink)}
@@ -314,7 +310,8 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .subnum{flex-basis:100%;margin-top:10px;padding-top:8px;border-top:2px solid rgba(25,23,18,.28);font-family:var(--f-num);font-weight:700;font-size:24px;line-height:1.05}
 /* exact value shown under the rounded main result */
 .exact{flex-basis:100%;font-size:11.5px;font-weight:600;line-height:1.25;letter-spacing:.01em;font-variant-numeric:tabular-nums}
-.ph{font-size:16px;font-weight:500;font-style:italic}
+.ph{flex:1;min-width:0;font-size:16px;font-weight:500;font-style:italic}
+.blade-main:empty,.ph:empty{display:none}
 .errtxt{font-size:15.5px;font-weight:600;line-height:1.35}
 .blade-btns{display:none;align-items:center;gap:6px;flex-shrink:0}
 .blade.ok .blade-btns{display:flex}
@@ -335,7 +332,6 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:var(--paper-2);border-radius:10px}
 .seg button{min-height:44px;padding:0 15px;border-radius:8px;font-weight:600;font-size:14.5px;color:var(--ink-2);white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.seg button:not([aria-pressed="true"]):hover{color:var(--ink)}
 .seg-unit{margin-bottom:12px}
 .signrow{display:flex;justify-content:center;margin:10px 0}
 .seg-sign button{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;gap:7px;font-size:16px}
@@ -359,18 +355,15 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .hist-h{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin-bottom:4px}
 .hist-h h2{font-family:var(--f-num);font-weight:700;font-size:18px}
 .clear{min-height:44px;padding:0 4px;font-weight:600;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center}
-.clear:hover{color:var(--err)}
 .hist ul{list-style:none}
 .hist li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}
 .hist li:last-child{border-bottom:0}
 .h-in{color:var(--ink-2);font-size:14.5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .h-out{font-family:var(--f-num);font-weight:700;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .h-load{flex:1;min-width:0;min-height:44px;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;text-align:left;padding:7px 0}
-button.h-load:hover .h-out{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .hist-btns{display:flex;gap:14px}
 .hist-note{font-size:13px;color:var(--ink-2);margin:0 0 2px}
 .h-cp{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;color:var(--ink-2)}
-.h-cp:hover{background:var(--paper-2);color:var(--ink)}
 .h-empty{color:var(--ink-2);font-size:14.5px;padding:4px 0}
 
 /* ads: collapse until a real ad tag is added */
@@ -414,7 +407,7 @@ details{border-bottom:1.5px solid var(--line)}
 details:first-of-type{border-top:1.5px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0;font-weight:600;font-size:15.5px;line-height:1.3}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--f-num);font-weight:700;font-size:26px;line-height:1;flex-shrink:0;transition:transform .2s}
+summary::after{content:"+";font-family:var(--f-num);font-weight:700;font-size:26px;line-height:1;flex-shrink:0;transition:transform .2s ease-out}
 details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 0 12px;color:var(--ink-2);font-size:15px;max-width:62ch}
 
@@ -424,7 +417,7 @@ footer a{color:var(--ink);font-weight:600;text-underline-offset:3px;display:inli
 footer strong{color:var(--ink);font-weight:600}
 .f-small{margin-top:8px;font-size:13px}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100vw - 32px)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s ease-out,transform .2s ease-out;z-index:50;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 .ios-tip{display:none;margin-top:12px;padding:11px 13px;border-radius:var(--r-ctl);background:var(--paper-2);font-size:14.5px;color:var(--ink-2);gap:10px;align-items:flex-start;justify-content:space-between}
@@ -433,6 +426,19 @@ footer strong{color:var(--ink);font-weight:600}
 .ios-tip button{min-height:44px;padding:0 8px;font-weight:600;text-decoration:underline;flex-shrink:0}
 
 .nojs{margin:12px 0;padding:12px 14px;border-radius:var(--r-ctl);background:var(--err-bg);color:var(--err);font-weight:600}
+
+/* hover only where a mouse exists, so touch taps do not leave a stuck hover state */
+@media (hover:hover){
+  .chip-btn:hover{border-color:var(--ink)}
+  .tab:not([aria-selected="true"]):hover{color:var(--ink)}
+  .clr:hover{color:var(--ink)}
+  .field .q:hover{background:var(--tape)}
+  .seg button:not([aria-pressed="true"]):hover{color:var(--ink)}
+  button.h-load:hover .h-out{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+  .h-cp:hover{background:var(--paper-2);color:var(--ink)}
+  .clear:hover{color:var(--ink)}
+  #clearHist:hover{color:var(--err)}
+}
 
 @media (max-width:440px){
   /* brand text actions ke neeche dab jaata hai (320-430px, Install button ke saath). Logo + H1 naam batate hain. */
@@ -519,7 +525,7 @@ footer strong{color:var(--ink);font-weight:600}
       <button class="q" type="button" data-q="in-is" aria-label="Insert inch symbol" onpointerdown="event.preventDefault()">"</button>
     </div>
     <div class="nudge" id="nudge-is" hidden></div>
-    <div class="blade" id="bl-is"><div class="blade-main" role="status" aria-live="polite"></div><div class="blade-btns"><button class="copy" type="button" data-copy="is"></button><button class="shr" type="button" data-share="is" aria-label="Share result with link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div class="ticks"></div></div>
+    <div class="blade" id="bl-is"><div class="blade-main" id="res-is" role="status" aria-live="polite"></div><span class="ph"></span><div class="blade-btns"><button class="copy" type="button" data-copy="is"></button><button class="shr" type="button" data-share="is" aria-label="Share result with link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div class="ticks"></div></div>
     <p class="how" id="how-is"></p>
   </div>
 
@@ -531,7 +537,7 @@ footer strong{color:var(--ink);font-weight:600}
       <input id="in-mm" type="text" inputmode="decimal" placeholder="jaise 1200" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
       <span class="u" aria-hidden="true">mm</span>
     </div>
-    <div class="blade" id="bl-mm"><div class="blade-main" role="status" aria-live="polite"></div><div class="blade-btns"><button class="copy" type="button" data-copy="mm"></button><button class="shr" type="button" data-share="mm" aria-label="Share result with link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div class="ticks"></div></div>
+    <div class="blade" id="bl-mm"><div class="blade-main" id="res-mm" role="status" aria-live="polite"></div><span class="ph"></span><div class="blade-btns"><button class="copy" type="button" data-copy="mm"></button><button class="shr" type="button" data-share="mm" aria-label="Share result with link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div class="ticks"></div></div>
     <p class="how" id="how-mm"></p>
   </div>
 
@@ -553,14 +559,14 @@ footer strong{color:var(--ink);font-weight:600}
         <button type="button" id="op-sub" aria-pressed="false"><b>−</b> Minus</button>
       </div>
     </div>
+    <p class="hint">Plus ya Minus pe tap karke chuno.</p>
     <label class="lbl" for="c-1">Size 2</label>
     <div class="field">
       <input id="c-1" type="text" inputmode="decimal" placeholder='jaise 8"6' autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
       <button class="q" type="button" data-q="c-1" aria-label="Insert inch symbol" onpointerdown="event.preventDefault()">"</button><span class="u" aria-hidden="true">mm</span>
     </div>
-    <div class="blade" id="bl-calc"><div class="blade-main" role="status" aria-live="polite"></div><div class="blade-btns"><button class="copy" type="button" data-copy="calc"></button><button class="shr" type="button" data-share="calc" aria-label="Share result with link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div class="ticks"></div></div>
+    <div class="blade" id="bl-calc"><div class="blade-main" id="res-calc" role="status" aria-live="polite"></div><span class="ph"></span><div class="blade-btns"><button class="copy" type="button" data-copy="calc"></button><button class="shr" type="button" data-share="calc" aria-label="Share result with link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div class="ticks"></div></div>
     <p class="how" id="how-calc"></p>
-    <p class="hint">Plus ya Minus pe tap karke chuno.</p>
   </div>
 
   <!-- AREA -->
@@ -587,7 +593,7 @@ footer strong{color:var(--ink);font-weight:600}
         </div>
       </div>
     </div>
-    <div class="blade" id="bl-area"><div class="blade-main" role="status" aria-live="polite"></div><div class="blade-btns"><button class="copy" type="button" data-copy="area"></button><button class="shr" type="button" data-share="area" aria-label="Share result with link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div class="ticks"></div></div>
+    <div class="blade" id="bl-area"><div class="blade-main" id="res-area" role="status" aria-live="polite"></div><span class="ph"></span><div class="blade-btns"><button class="copy" type="button" data-copy="area"></button><button class="shr" type="button" data-share="area" aria-label="Share result with link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div class="ticks"></div></div>
     <p class="how" id="how-area"></p>
   </div>
 
@@ -609,7 +615,7 @@ footer strong{color:var(--ink);font-weight:600}
     <p class="fg">Convert</p>
     <ul class="flist">
       <li><h3><a href="#inch" data-go="is">Inch Soot to MM Converter</a></h3><p>36"5 likho, seedha mm milega. 27"4 ko galti se 27.4 mat likho — dono ka mm alag hota hai.</p></li>
-      <li><h3><a href="#mm" data-go="mm">MM to Inch Soot Converter</a></h3><p>1200 likho, 47"2 milega. Main result poore soot me dikhega, actual inch value neeche likhi hoti hai.</p></li>
+      <li><h3><a href="#mm" data-go="mm">MM to Inch Soot Converter</a></h3><p>1200 likho, 47"2 milega. Main result poore soot me dikhega, exact inch value neeche likhi hoti hai.</p></li>
     </ul>
   </div>
   <div class="fgroup">
@@ -631,7 +637,7 @@ footer strong{color:var(--ink);font-weight:600}
     </div></li>
     <li><div>
       <h3>MM → Inch</h3>
-      <p><code>1200</code> likho, result <code>47"2</code> aayega (47 inch 2 soot). Neeche actual inch value bhi dikhegi.</p>
+      <p><code>1200</code> likho, result <code>47"2</code> aayega (47 inch 2 soot). Neeche exact inch value bhi dikhegi.</p>
     </div></li>
     <li><div>
       <h3>+ / −</h3>
@@ -682,8 +688,8 @@ footer strong{color:var(--ink);font-weight:600}
   <details><summary>Soot 0 se 7 tak hi kyun hota hai?</summary><p>Kyunki 8 soot milke ek poora inch ban jaata hai. 27"8 ki jagah 28" likhte hain.</p></details>
   <details><summary>1/2 inch ya 24 1/2 kitne soot hote hain?</summary><p>1/2 inch = 4 soot, 1/4 inch = 2 soot, 3/4 inch = 6 soot. Isliye 24 1/2 inch ko 24"4 likho.</p></details>
   <details><summary>Aadha soot kaise likhein?</summary><p>Soot ke baad .5 lagao, jaise 27"4.5. Yeh 27 inch 4.5 soot hai, yaani 700.0875 mm exact, nearest mm par 700 mm.</p></details>
-  <details><summary>MM kaise round hota hai?</summary><p>Inch se mm me result nearest poore mm par round hota hai. Jaise 27"4 = 27.5 inch × 25.4 = 698.5 mm exact, display par 699 mm. 988.4 mm se 988 mm, 988.6 mm se 989 mm. MM se inch-soot me (MM → Inch aur + / − me) main result nearest poore soot par round hota hai, actual inch value neeche dikhti hai. Input me aadha soot (jaise 10"1.5) chalta hai. Fark material, machine aur kaam par depend karta hai. Glass, aluminium, uPVC aur wood ki tolerance alag hoti hai, isliye final cut se pehle apni shop ya drawing ki tolerance check kar lo.</p></details>
-  <details><summary>MM ko inch-soot me kaise badlein?</summary><p>MM → Inch tab me mm likho. Result nearest poore soot me aayega aur neeche actual inch value dikhegi. Jaise 258 mm = 10"1 (Actual 10.1575 in).</p></details>
+  <details><summary>MM kaise round hota hai?</summary><p>Inch se mm me result nearest poore mm par round hota hai. Jaise 27"4 = 27.5 inch × 25.4 = 698.5 mm exact, display par 699 mm. 988.4 mm se 988 mm, 988.6 mm se 989 mm. MM se inch-soot me (MM → Inch aur + / − me) main result nearest poore soot par round hota hai, exact inch value neeche dikhti hai. Input me aadha soot (jaise 10"1.5) chalta hai. Fark material, machine aur kaam par depend karta hai. Glass, aluminium, uPVC aur wood ki tolerance alag hoti hai, isliye final cut se pehle apni shop ya drawing ki tolerance check kar lo.</p></details>
+  <details><summary>MM ko inch-soot me kaise badlein?</summary><p>MM → Inch tab me mm likho. Result nearest poore soot me aayega aur neeche exact inch value dikhegi. Jaise 258 mm = 10"1 (Exact 10.1575 in).</p></details>
   <details><summary>Inch soot ka plus minus kaise karein?</summary><p>Plus Minus tab kholo, unit chuno, Size 1 aur Size 2 daalo, phir Plus ya Minus dabao. Jaise 12"4 + 8"6 = 21"2.</p></details>
   <details><summary>Inch ya mm se sq ft kaise nikalte hain?</summary><p>Area tab mein Length aur Width inch-soot ya mm mein daalo. Jaise 36" × 48" = 12 sq ft (1.115 sq m). Formula: length × width (mm) ÷ 92903 = sq ft.</p></details>
   <details><summary>1 sq ft kitne sq m ka hota hai?</summary><p>1 sq ft = 0.0929 sq m. 1 sq m = 10.764 sq ft.</p></details>
@@ -705,7 +711,7 @@ footer strong{color:var(--ink);font-weight:600}
 
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
@@ -819,22 +825,31 @@ function demoText(id){
   return area.mode === 'is' ? 'Example: 36" × 48" = 12 sq ft' : 'Example: 1200 × 1500 mm = 19.38 sq ft';
 }
 function setBlade(id, p){
-  const b = $('#bl-' + id), main = $('.blade-main', b), cp = $('.copy', b);
+  const b = $('#bl-' + id), main = $('.blade-main', b), ph = $('.ph', b), cp = $('.copy', b);
   b.classList.remove('ok', 'bad');
-  if (!p) { main.innerHTML = '<span class="ph">' + esc(demoText(id)) + '</span>'; cp.textContent = ''; return; }
+  if (!p) { main.innerHTML = ''; ph.textContent = demoText(id); cp.textContent = ''; return; }
+  ph.textContent = '';
   if (p.error) { b.classList.add('bad'); main.innerHTML = '<span class="errtxt">' + esc(p.error) + '</span>'; cp.textContent = ''; return; }
   b.classList.add('ok');
   main.innerHTML = '<span class="num">' + esc(p.big) + '</span>' + (p.unit ? '<span class="unit">' + esc(p.unit) + '</span>' : '') + (p.exact ? '<span class="exact">' + esc(p.exact) + '</span>' : '') + (p.sub ? '<span class="subnum">' + esc(p.sub) + '</span>' : '');
   cp.innerHTML = ICON_COPY + 'Copy';
 }
+/* mark the field that is actually wrong, and point it at the message box */
+const PANEL_INPUTS = { is: ['#in-is'], mm: ['#in-mm'], calc: ['#c-0', '#c-1'], area: ['#a-L', '#a-W'] };
+function markInvalid(sel, on, desc){
+  const el = $(sel);
+  if (on) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', desc); }
+  else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+}
+function clearInvalid(panel){ PANEL_INPUTS[panel].forEach(s => markInvalid(s, false)); }
 
 /* ---------- inch+soot -> mm ---------- */
 function runIS(){
   const raw = $('#in-is').value, p = parseIS(raw), nudge = $('#nudge-is'), how = $('#how-is');
-  nudge.hidden = true; how.textContent = '';
+  nudge.hidden = true; how.textContent = ''; clearInvalid('is');
   if (!p) { last.is = null; setBlade('is', null); return; }
   if (p.error) {
-    last.is = null; setBlade('is', { error: p.error });
+    last.is = null; setBlade('is', { error: p.error }); markInvalid('#in-is', true, 'res-is');
     if (p.fix) {
       nudge.hidden = false;
       nudge.innerHTML = '<span>Kya <strong>' + esc(p.fix) + '</strong> likha tha?</span><button type="button" data-fix="' + esc(p.fix) + '">Use ' + esc(p.fix) + '</button>';
@@ -858,12 +873,12 @@ function runIS(){
 /* ---------- mm -> inch+soot ---------- */
 function runMM(){
   const raw = $('#in-mm').value, p = parseMM(raw), how = $('#how-mm');
-  how.textContent = '';
+  how.textContent = ''; clearInvalid('mm');
   if (!p) { last.mm = null; setBlade('mm', null); return; }
-  if (p.error) { last.mm = null; setBlade('mm', { error: p.error }); return; }
+  if (p.error) { last.mm = null; setBlade('mm', { error: p.error }); markInvalid('#in-mm', true, 'res-mm'); return; }
   const n = Math.round(p.mm / MM_PER_SOOT + 1e-9), res = fmtIS(n);
   last.mm = { input: fmt(p.mm, 3) + ' mm', result: res, tab: 'mm', vals: [raw.trim()] };
-  setBlade('mm', { big: res, exact: 'Actual ' + fmt(p.mm / MM_PER_IN, 4) + ' in' });
+  setBlade('mm', { big: res, exact: 'Exact ' + fmt(p.mm / MM_PER_IN, 4) + ' in' });
   how.textContent = fmt(p.mm, 3) + ' ÷ 3.175 = ' + fmt(p.mm / MM_PER_SOOT, 2) + ' soot → ' + res + ' (nearest soot)';
 }
 
@@ -871,26 +886,26 @@ function runMM(){
 const calc = { mode: 'is', op: '+' };
 function runCalc(){
   const rawA = $('#c-0').value, rawB = $('#c-1').value, how = $('#how-calc');
-  how.textContent = '';
+  how.textContent = ''; clearInvalid('calc');
   if (!rawA.trim() || !rawB.trim()) { last.calc = null; setBlade('calc', null); return; }
   const parse = calc.mode === 'is' ? parseIS : parseMM;
   const a = parse(rawA), b = parse(rawB);
-  if (a.error) { last.calc = null; setBlade('calc', { error: 'Size 1: ' + errText(a) }); return; }
-  if (b.error) { last.calc = null; setBlade('calc', { error: 'Size 2: ' + errText(b) }); return; }
+  if (a.error) { last.calc = null; setBlade('calc', { error: 'Size 1: ' + errText(a) }); markInvalid('#c-0', true, 'res-calc'); return; }
+  if (b.error) { last.calc = null; setBlade('calc', { error: 'Size 2: ' + errText(b) }); markInvalid('#c-1', true, 'res-calc'); return; }
   const va = calc.mode === 'is' ? a.eighths : a.mm, vb = calc.mode === 'is' ? b.eighths : b.mm;
   const total = calc.op === '+' ? va + vb : va - vb;
-  if (total < -1e-9) { last.calc = null; setBlade('calc', { error: 'Result minus aa raha hai. Bada size pehle likho.' }); return; }
+  if (total < -1e-9) { last.calc = null; setBlade('calc', { error: 'Result minus aa raha hai. Bada size pehle likho.' }); markInvalid('#c-1', true, 'res-calc'); return; }
   const t = Math.max(total, 0), sign = calc.op === '+' ? ' + ' : ' − ';
   if (calc.mode === 'is') {
     const n = Math.round(t + 1e-9), res = fmtIS(n);
     last.calc = { input: show(rawA) + sign + show(rawB), result: res, tab: 'calc', vals: [rawA.trim(), rawB.trim()], mode: 'is', op: calc.op };
-    setBlade('calc', { big: res, exact: 'Actual ' + fmt(t / 8, 4) + ' in' });
+    setBlade('calc', { big: res });
     const exactMM = fmt(n * MM_PER_SOOT, 8), roundMM = rnd(n * MM_PER_SOOT);
     how.textContent = (t === n ? n + ' soot' : fmt(t, 3) + ' soot → ' + n + ' soot (nearest)') + ' = ' + res + ' = ' + (Math.abs(n * MM_PER_SOOT - roundMM) < 1e-9 ? exactMM + ' mm (exact, no rounding)' : exactMM + ' mm exact → ' + roundMM + ' mm rounded');
   } else {
     const n = Math.round(t / MM_PER_SOOT + 1e-9), res = fmtIS(n);
     last.calc = { input: fmt(a.mm, 3) + sign + fmt(b.mm, 3) + ' mm', result: rnd(t) + ' mm', tab: 'calc', vals: [rawA.trim(), rawB.trim()], mode: 'mm', op: calc.op };
-    setBlade('calc', { big: String(rnd(t)), unit: 'mm', exact: 'Actual ' + fmt(t / MM_PER_IN, 4) + ' in' });
+    setBlade('calc', { big: String(rnd(t)), unit: 'mm' });
     how.textContent = fmt(t, 3) + ' ÷ 3.175 = ' + fmt(t / MM_PER_SOOT, 2) + ' soot → ' + res + ' (nearest soot)';
   }
 }
@@ -899,13 +914,18 @@ function runCalc(){
 const area = { mode: 'is' };
 function runArea(){
   const rawL = $('#a-L').value, rawW = $('#a-W').value, how = $('#how-area');
-  how.textContent = '';
+  how.textContent = ''; clearInvalid('area');
   if (!rawL.trim() || !rawW.trim()) { last.area = null; setBlade('area', null); return; }
   const parse = area.mode === 'is' ? parseIS : parseMM;
   const L = parse(rawL), W = parse(rawW);
-  if (L.error) { last.area = null; setBlade('area', { error: 'Length: ' + errText(L) }); return; }
-  if (W.error) { last.area = null; setBlade('area', { error: 'Width: ' + errText(W) }); return; }
-  if (L.mm <= 0 || W.mm <= 0) { last.area = null; setBlade('area', { error: 'Size zero se bada likho' }); return; }
+  if (L.error) { last.area = null; setBlade('area', { error: 'Length: ' + errText(L) }); markInvalid('#a-L', true, 'res-area'); return; }
+  if (W.error) { last.area = null; setBlade('area', { error: 'Width: ' + errText(W) }); markInvalid('#a-W', true, 'res-area'); return; }
+  if (L.mm <= 0 || W.mm <= 0) {
+    last.area = null; setBlade('area', { error: 'Size zero se bada likho' });
+    if (L.mm <= 0) markInvalid('#a-L', true, 'res-area');
+    if (W.mm <= 0) markInvalid('#a-W', true, 'res-area');
+    return;
+  }
   const mm2 = L.mm * W.mm, sqft = mm2 / SQMM_PER_SQFT, sqm = mm2 / 1e6;
   const big = fa(sqft), sub = (sqm >= 10 ? fmt(sqm, 2) : fmt(sqm, 3)) + ' sq m';
   const nf = area.mode === 'is' ? show : norm;
@@ -931,7 +951,7 @@ function renderHist(){
   $('#copyAll').style.display = has ? '' : 'none';
   $('#shareAll').style.display = has ? '' : 'none';
   $('#histNote').style.display = has ? '' : 'none';
-  if (!has) { ul.innerHTML = '<li class="h-empty">Copy dabao to result yahan save hoga.</li>'; return; }
+  if (!has) { ul.innerHTML = '<li class="h-empty">Koi result Copy karo ya Enter dabao, history yahan banegi.</li>'; return; }
   ul.innerHTML = hist.map((h, i) => {
     const row = '<span class="h-in">' + esc(h.input) + '</span><span class="h-out">' + esc(h.result) + '</span>';
     const main = (h.tab && h.vals)
@@ -992,7 +1012,8 @@ function setMode(panel, state, m){
   const pre = panel === 'calc' ? 'mode-' : 'amode-';
   $('#' + pre + 'is').setAttribute('aria-pressed', m === 'is');
   $('#' + pre + 'mm').setAttribute('aria-pressed', m === 'mm');
-  CLEAR[panel].forEach((sel, i) => { const el = $(sel); el.value = ''; el.placeholder = PH[panel][m][i]; });
+  /* values stay as typed; only the examples change */
+  CLEAR[panel].forEach((sel, i) => { $(sel).placeholder = PH[panel][m][i]; });
   RUN[panel]();
 }
 
@@ -1015,6 +1036,8 @@ $$('.tab').forEach(b => {
     const i = TABS.indexOf(b.dataset.tab);
     if (e.key === 'ArrowRight') { e.preventDefault(); showTab(TABS[(i + 1) % TABS.length], 'key'); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); showTab(TABS[(i + TABS.length - 1) % TABS.length], 'key'); }
+    if (e.key === 'Home') { e.preventDefault(); showTab(TABS[0], 'key'); }
+    if (e.key === 'End') { e.preventDefault(); showTab(TABS[TABS.length - 1], 'key'); }
   });
 });
 

@@ -1,7 +1,7 @@
 // Inch & Soot Converter service worker
 // Pages: network first (so updates show up), cached copy used when offline.
 // Other same-site files: cache first, refreshed in the background.
-const CACHE = 'soot-converter-v18';
+const CACHE = 'soot-converter-v19';
 const FILES = ['./', './index.html', './privacy.html', './manifest.json', './favicon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
