@@ -415,7 +415,7 @@ h2.sec::before{content:"";display:inline-block;width:16px;height:4px;border-radi
 .flist li{padding:11px 0;border-bottom:1px solid var(--line)}
 .flist li:last-child{border-bottom:1.5px solid var(--line)}
 .flist h3{font-family:var(--f-num);font-weight:700;font-size:19px;line-height:1.15}
-.flist h3 a{display:inline-block;padding:2px 3px;margin:-2px -3px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--ink);background:linear-gradient(transparent 55%,rgba(255,194,26,.55) 55%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.flist h3 a{display:inline-flex;align-items:center;min-height:44px;padding:11px 3px;margin:-11px -3px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--ink);background:linear-gradient(transparent 55%,rgba(255,194,26,.55) 55%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .flist p{margin-top:2px}
 
 .tbl{width:100%;border-collapse:collapse;margin-top:10px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-ctl);overflow:hidden;font-variant-numeric:tabular-nums}
@@ -702,14 +702,22 @@ footer strong{color:var(--ink);font-weight:600}
   <h2 class="sec" id="h-common">Common conversions</h2>
   <p>Aksar poochhe jaane wale sizes: 1 soot = 3.175 mm, 2 soot = 6.35 mm, 3 soot = 9.525 mm, 4 soot = 12.7 mm, 5 soot = 15.875 mm, 6 soot = 19.05 mm, 7 soot = 22.225 mm, 8 soot = 25.4 mm, 1 inch = 25.4 mm.</p>
   <p style="margin-top:8px">Inch ke saath aksar poochhe jaane wale size: 1 inch 1 soot (1"1) = 28.575 mm, 1 inch 2 soot (1"2) = 31.75 mm, 1 inch 3 soot (1"3) = 34.925 mm, 1 inch 4 soot (1"4) = 38.1 mm, 1 inch 5 soot (1"5) = 41.275 mm, 1 inch 7 soot (1"7) = 47.625 mm, 2 inch 1 soot (2"1) = 53.975 mm, 2 inch 2 soot (2"2) = 57.15 mm, 2 inch 3 soot (2"3) = 60.325 mm.</p>
-  <p style="margin-top:8px">MM se soot mein ginne par nazdeek wala size: 4 mm lagbhag 1 soot (3.175 mm), 8 mm lagbhag 3 soot (9.525 mm), 12 mm lagbhag 4 soot (12.7 mm), 14 mm lagbhag 4 soot (12.7 mm), 16 mm lagbhag 5 soot (15.875 mm), 18 mm lagbhag 6 soot (19.05 mm). Apna exact size upar converter mein daalo, result turant milega.</p>
 </section>
 
 <section class="read" aria-labelledby="h-chart">
   <h2 class="sec" id="h-chart">Soot chart</h2>
   <table class="tbl" aria-label="Soot to mm chart">
     <thead><tr><th>Soot</th><th>Inch</th><th>MM</th></tr></thead>
-    <tbody id="chart"></tbody>
+    <tbody id="chart">
+      <tr><td class="k">1</td><td>1/8"</td><td>3.175</td></tr>
+      <tr><td class="k">2</td><td>2/8" = 1/4"</td><td>6.35</td></tr>
+      <tr><td class="k">3</td><td>3/8"</td><td>9.525</td></tr>
+      <tr><td class="k">4</td><td>4/8" = 1/2"</td><td>12.7</td></tr>
+      <tr><td class="k">5</td><td>5/8"</td><td>15.875</td></tr>
+      <tr><td class="k">6</td><td>6/8" = 3/4"</td><td>19.05</td></tr>
+      <tr><td class="k">7</td><td>7/8"</td><td>22.225</td></tr>
+      <tr><td class="k">8</td><td>8/8" = 1"</td><td>25.4</td></tr>
+    </tbody>
   </table>
   <p style="margin-top:8px">1 soot = 1/8 inch = 3.175 mm. 8 soot = 1 inch = 25.4 mm.</p>
 </section>
@@ -809,6 +817,7 @@ function parseIS(raw){
   if (fr && fr.error) return fr;
   const amb = fr ? '' : ambigFix(raw);
   if (amb) return { error: String(raw).trim() + ' clear nahi hai. Decimal inch ke liye point lagao, jaise 36.6.', fix: amb };
+  if (!fr && /\d\s+\d/.test(String(raw).trim())) return { error: 'Spaces ke saath clear nahi hai. Ek hi number likho, jaise 36"5.' };
   const s = dec(norm(fr ? fr.s : raw));
   if (!s) return null;
   if (/['\u2018\u2019\u2032\u00B4`]/.test(s)) return { error: "' feet ka sign hai. Sirf inch-soot likho, jaise 36\"5." };
@@ -930,6 +939,7 @@ function runCalc(){
   if (!rawA.trim() || !rawB.trim()) { last.calc = null; setBlade('calc', null); return; }
   const parse = calc.mode === 'is' ? parseIS : parseMM;
   const a = parse(rawA), b = parse(rawB);
+  if (!a || !b) { last.calc = null; setBlade('calc', null); return; }
   if (a.error) { last.calc = null; setBlade('calc', { error: 'Size 1: ' + errText(a) }); markInvalid('#c-0', true, 'res-calc'); return; }
   if (b.error) { last.calc = null; setBlade('calc', { error: 'Size 2: ' + errText(b) }); markInvalid('#c-1', true, 'res-calc'); return; }
   const va = calc.mode === 'is' ? a.eighths : a.mm, vb = calc.mode === 'is' ? b.eighths : b.mm;
@@ -958,6 +968,7 @@ function runArea(){
   if (!rawL.trim() || !rawW.trim()) { last.area = null; setBlade('area', null); return; }
   const parse = area.mode === 'is' ? parseIS : parseMM;
   const L = parse(rawL), W = parse(rawW);
+  if (!L || !W) { last.area = null; setBlade('area', null); return; }
   if (L.error) { last.area = null; setBlade('area', { error: 'Length: ' + errText(L) }); markInvalid('#a-L', true, 'res-area'); return; }
   if (W.error) { last.area = null; setBlade('area', { error: 'Width: ' + errText(W) }); markInvalid('#a-W', true, 'res-area'); return; }
   if (L.mm <= 0 || W.mm <= 0) {
@@ -1161,11 +1172,6 @@ const standalone = window.navigator.standalone || matchMedia('(display-mode: sta
 let tipSeen = false; try { tipSeen = localStorage.getItem('cvtr_ios') === '1'; } catch (_) {}
 if (isIOS && !standalone && !tipSeen) $('#iosTip').classList.add('on');
 $('#iosClose').addEventListener('click', () => { $('#iosTip').classList.remove('on'); try { localStorage.setItem('cvtr_ios', '1'); } catch (_) {} });
-
-/* ---------- soot chart ---------- */
-const RED = { 2: '1/4', 4: '1/2', 6: '3/4', 8: '1' };
-$('#chart').innerHTML = Array.from({ length: 8 }, (_, i) => i + 1).map(n =>
-  '<tr><td class="k">' + n + '</td><td>' + n + '/8"' + (RED[n] ? ' = ' + RED[n] + '"' : '') + '</td><td>' + fmt(n * MM_PER_SOOT, 3) + '</td></tr>').join('');
 
 /* ---------- init ---------- */
 renderHist(); TABS.forEach(k => RUN[k]());
