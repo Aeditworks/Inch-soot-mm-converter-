@@ -97,7 +97,7 @@
           "name": "5 soot kitne mm ka hota hai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "5 soot = 5 ? 3.175 = 15.875 mm exact, nearest mm par 16 mm."
+            "text": "5 soot = 5 x 3.175 = 15.875 mm exact, nearest mm par 16 mm."
           }
         },
         {
@@ -284,6 +284,8 @@ h1{font-family:var(--f-num);font-weight:700;font-size:clamp(28px,8vw,34px);line-
 .tab{position:relative;height:44px;border-radius:9px;font-weight:600;font-size:14px;line-height:1.1;color:var(--ink-2);transition:background .15s ease-out,color .15s ease-out;padding:0 2px;white-space:nowrap}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
 .tab[aria-selected="true"]::after{content:"";position:absolute;left:50%;bottom:5px;width:18px;height:3px;border-radius:2px;background:var(--tape);transform:translateX(-50%)}
+/* light divider between the two tabs inside each group */
+.tg-b .tab:first-child::before{content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);width:1px;height:24px;border-radius:1px;background:var(--line-ctl);opacity:.55}
 
 .panel{padding-top:14px}
 .panel[hidden]{display:none}
@@ -583,7 +585,6 @@ footer strong{color:var(--ink);font-weight:600}
         <button type="button" id="op-sub" aria-pressed="false"><b>−</b> Minus</button>
       </div>
     </div>
-    <p class="hint">Plus ya Minus pe tap karke chuno.</p>
     <label class="lbl" for="c-1">Size 2</label>
     <div class="field">
       <input id="c-1" type="text" inputmode="decimal" placeholder='jaise 8"6' autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
@@ -694,21 +695,9 @@ footer strong{color:var(--ink);font-weight:600}
 
 <section class="read" aria-labelledby="h-common">
   <h2 class="sec" id="h-common">Common conversions</h2>
-  <p>Log jo sabse zyada poochte hain, unke seedhe jawab:</p>
-  <table class="tbl" aria-label="Common soot to mm conversions">
-    <thead><tr><th>Size</th><th>MM (exact ? rounded)</th></tr></thead>
-    <tbody>
-      <tr><td class="k">1 soot</td><td>3.175 ? 3 mm</td></tr>
-      <tr><td class="k">2 soot</td><td>6.35 ? 6 mm</td></tr>
-      <tr><td class="k">4 soot (1/2 inch)</td><td>12.7 ? 13 mm</td></tr>
-      <tr><td class="k">5 soot</td><td>15.875 ? 16 mm</td></tr>
-      <tr><td class="k">6 soot</td><td>19.05 ? 19 mm</td></tr>
-      <tr><td class="k">1 inch</td><td>25.4 ? 25 mm</td></tr>
-      <tr><td class="k">1"2 (1 inch 2 soot)</td><td>31.75 ? 32 mm</td></tr>
-      <tr><td class="k">1"4 (1 inch 4 soot)</td><td>38.1 ? 38 mm</td></tr>
-    </tbody>
-  </table>
-  <p style="margin-top:8px">Apna exact size upar converter me daalo ? result turant milega.</p>
+  <p>Log jo sabse zyada poochte hain, unke seedhe jawab: 1 soot = 3.175 mm, 2 soot = 6.35 mm, 3 soot = 9.525 mm, 4 soot = 12.7 mm, 5 soot = 15.875 mm, 6 soot = 19.05 mm, 7 soot = 22.225 mm, 8 soot = 25.4 mm, 1 inch = 25.4 mm.</p>
+  <p style="margin-top:8px">Inch ke saath aksar poochhe jaane wale size: 1 inch 1 soot (1"1) = 28.575 mm, 1 inch 2 soot (1"2) = 31.75 mm, 1 inch 3 soot (1"3) = 34.925 mm, 1 inch 4 soot (1"4) = 38.1 mm, 1 inch 5 soot (1"5) = 41.275 mm, 1 inch 7 soot (1"7) = 47.625 mm, 2 inch 1 soot (2"1) = 53.975 mm, 2 inch 2 soot (2"2) = 57.15 mm, 2 inch 3 soot (2"3) = 60.325 mm.</p>
+  <p style="margin-top:8px">MM se soot me ginne par nazdeek wala size: 4 mm lagbhag 1 soot (3.175 mm), 8 mm lagbhag 3 soot (9.525 mm), 12 mm lagbhag 4 soot (12.7 mm), 14 mm lagbhag 4 soot (12.7 mm), 16 mm lagbhag 5 soot (15.875 mm), 18 mm lagbhag 6 soot (19.05 mm). Apna exact size upar converter me daalo, result turant milega.</p>
 </section>
 
 <section class="read" aria-labelledby="h-chart">
@@ -726,7 +715,7 @@ footer strong{color:var(--ink);font-weight:600}
   <h2 class="sec" id="h-faq">FAQ</h2>
   <details><summary>1 inch mein kitne soot hote hain?</summary><p>1 inch mein 8 soot hote hain. Matlab 1 soot = 1/8 inch = 3.175 mm.</p></details>
   <details><summary>1 soot kitne mm ka hota hai?</summary><p>1 soot = 1/8 inch = 3.175 mm. 8 soot milke 1 inch (25.4 mm) banta hai. Soot ko sut, suta, sooter ya सूत bhi bolte hain.</p></details>
-  <details><summary>5 soot kitne mm ka hota hai?</summary><p>5 soot = 5 ? 3.175 = 15.875 mm exact, nearest mm par 16 mm.</p></details>
+  <details><summary>5 soot kitne mm ka hota hai?</summary><p>5 soot = 5 x 3.175 = 15.875 mm exact, nearest mm par 16 mm.</p></details>
   <details><summary>1 inch 2 soot kitne mm ka hota hai?</summary><p>1 inch 2 soot (1"2) = 1.25 inch = 31.75 mm exact, nearest mm par 32 mm.</p></details>
   <details><summary>1 inch 4 soot kitne mm ka hota hai?</summary><p>1 inch 4 soot (1"4) = 1.5 inch = 38.1 mm exact, nearest mm par 38 mm.</p></details>
   <details><summary>36 inch 5 soot kitne mm hota hai?</summary><p>36"5 = 36.625 inch = 930.275 mm exact, nearest mm par 930 mm.</p></details>
